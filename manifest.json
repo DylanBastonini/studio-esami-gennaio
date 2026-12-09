@@ -1,0 +1,9 @@
+{
+  "name": "Studio Esami Gennaio",
+  "short_name": "Esami Gennaio",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f4f0",
+  "theme_color": "#18181b",
+  "description": "Appunti, flashcard, quiz e linea del tempo per Storia, Moda e Arte Contemporanea."
+}
