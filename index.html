@@ -1,0 +1,2670 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Esami Gennaio" />
+  <title>Studio Esami Gennaio — Storia, Moda, Arte</title>
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --surface-alt: #f3efe9;
+      --border: #e5dfd5;
+      --text: #1c1917;
+      --text-muted: #57534e;
+      --text-light: #78716c;
+
+      --storia: #b91c1c;
+      --storia-bg: #fef2f2;
+      --storia-border: #fecaca;
+
+      --moda: #9d174d;
+      --moda-bg: #fdf2f8;
+      --moda-border: #fbcfe8;
+
+      --arte: #1d4ed8;
+      --arte-bg: #eff6ff;
+      --arte-border: #bfdbfe;
+
+      --accent: #0f766e;
+      --accent-bg: #f0fdfa;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --warning: #b45309;
+      --warning-bg: #fffbeb;
+
+      --radius: 14px;
+      --radius-sm: 9px;
+      --shadow: 0 2px 10px rgba(28, 25, 23, 0.05);
+      --shadow-lg: 0 12px 32px rgba(28, 25, 23, 0.1);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-serif: "Georgia", "Times New Roman", serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Layout */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 260px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 22px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      padding: 0 8px;
+    }
+    .brand-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-bg);
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .brand h1 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      line-height: 1.25;
+      color: var(--text);
+    }
+    .brand p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 10px 12px;
+      border: none;
+      background: transparent;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+    .nav-btn:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+    .nav-btn.active {
+      background: var(--text);
+      color: #fff;
+      font-weight: 600;
+    }
+    .nav-icon {
+      font-size: 16px;
+      width: 20px;
+      text-align: center;
+    }
+
+    .sidebar-widget {
+      margin-top: auto;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+    .pomo-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .pomo-time {
+      font-size: 28px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      margin: 6px 0 10px;
+      color: var(--text);
+    }
+    .pomo-controls {
+      display: flex;
+      gap: 6px;
+    }
+
+    .main-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .topbar {
+      background: rgba(250, 248, 245, 0.9);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      max-width: 460px;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 9px 14px 9px 36px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .search-box input:focus {
+      border-color: var(--text);
+    }
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 14px;
+      color: var(--text-light);
+      pointer-events: none;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .content {
+      padding: 28px;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Buttons & Badges */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { background: var(--surface-alt); }
+    .btn-primary {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+    .btn-primary:hover { opacity: 0.9; background: var(--text); }
+    .btn-sm { padding: 5px 10px; font-size: 12.5px; }
+    .btn-success { background: var(--success); color: #fff; border-color: var(--success); }
+    .btn-warning { background: var(--warning-bg); color: var(--warning); border-color: #fde68a; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .pill-storia { background: var(--storia-bg); color: var(--storia); border: 1px solid var(--storia-border); }
+    .pill-moda { background: var(--moda-bg); color: var(--moda); border: 1px solid var(--moda-border); }
+    .pill-arte { background: var(--arte-bg); color: var(--arte); border: 1px solid var(--arte-border); }
+    .pill-all { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); }
+
+    /* Cards & Grids */
+    .page-header {
+      margin-bottom: 24px;
+    }
+    .page-header h2 {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .page-header p {
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .subject-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border-top: 4px solid var(--border);
+    }
+    .subject-card.storia { border-top-color: var(--storia); }
+    .subject-card.moda { border-top-color: var(--moda); }
+    .subject-card.arte { border-top-color: var(--arte); }
+
+    .progress-bar-bg {
+      height: 8px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .countdown-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+    }
+    .countdown-row input[type="date"] {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 12px;
+      color: var(--text);
+    }
+
+    /* Filter Tabs */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+      align-items: center;
+    }
+    .tab-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { background: var(--surface-alt); color: var(--text); }
+    .tab-btn.active { background: var(--text); color: #fff; border-color: var(--text); }
+
+    /* Notes View */
+    .notes-layout {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+    .chapter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .chapter-item {
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s;
+    }
+    .chapter-item:hover { border-color: var(--text-light); }
+    .chapter-item.active {
+      border-color: var(--text);
+      box-shadow: 0 0 0 1px var(--text);
+      background: var(--surface);
+    }
+    .chapter-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .chapter-item-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .note-reader {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      box-shadow: var(--shadow);
+    }
+    .note-reader-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+    .note-reader h3 {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      line-height: 1.3;
+      margin-top: 8px;
+    }
+    .note-section {
+      margin-bottom: 20px;
+    }
+    .note-section h4 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    .note-section p {
+      margin-bottom: 10px;
+      color: #292524;
+      font-size: 15px;
+    }
+    .note-section ul {
+      padding-left: 20px;
+      margin-bottom: 10px;
+    }
+    .note-section li {
+      margin-bottom: 6px;
+      font-size: 14.5px;
+      color: #292524;
+    }
+    .callout {
+      background: var(--accent-bg);
+      border-left: 4px solid var(--accent);
+      padding: 14px 16px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin: 18px 0;
+    }
+    .callout-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .links-box {
+      background: var(--surface-alt);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      margin-top: 18px;
+    }
+    .personal-notes {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    .personal-notes textarea {
+      width: 100%;
+      min-height: 90px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      margin-top: 8px;
+      resize: vertical;
+      background: var(--bg);
+    }
+
+    /* Flashcards */
+    .flashcard-stage {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .flashcard-perspective {
+      perspective: 1200px;
+      margin: 18px 0;
+    }
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      min-height: 310px;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+    .flashcard-inner.flipped {
+      transform: rotateY(180deg);
+    }
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 32px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .flashcard-back {
+      transform: rotateY(180deg);
+      background: #fdfcfb;
+    }
+    .flashcard-q {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      line-height: 1.4;
+      text-align: center;
+      margin: auto 0;
+    }
+    .flashcard-a {
+      font-size: 16.5px;
+      line-height: 1.55;
+      text-align: center;
+      margin: auto 0;
+      color: var(--text);
+    }
+    .flashcard-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Quiz */
+    .quiz-box {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .quiz-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      font-size: 15px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .quiz-option:hover:not(:disabled) {
+      border-color: var(--text);
+      background: var(--surface-alt);
+    }
+    .quiz-option.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #14532d;
+      font-weight: 600;
+    }
+    .quiz-option.wrong {
+      background: var(--storia-bg);
+      border-color: var(--storia);
+      color: #7f1d1d;
+    }
+
+    /* Timeline */
+    .timeline-list {
+      position: relative;
+      padding-left: 26px;
+      border-left: 2px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .timeline-item {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+    }
+    .timeline-dot {
+      position: absolute;
+      left: -34px;
+      top: 18px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 3px solid var(--bg);
+    }
+    .timeline-year {
+      font-weight: 800;
+      font-size: 14px;
+      margin-right: 8px;
+    }
+
+    /* Glossary */
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+    }
+    .glossary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+    }
+    .glossary-card h4 {
+      font-size: 16px;
+      margin: 6px 0 4px;
+    }
+    .glossary-card p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius);
+      max-width: 560px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    /* Mobile bottom nav */
+    .mobile-nav {
+      display: none;
+    }
+
+    @media (max-width: 960px) {
+      .grid-3 { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .notes-layout { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .content { padding: 18px 16px 84px; }
+      .topbar { padding: 12px 16px; }
+      .note-reader { padding: 20px 18px; }
+      .mobile-nav {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        z-index: 30;
+        justify-content: space-around;
+        padding: 6px 4px;
+      }
+      .mobile-nav button {
+        background: none;
+        border: none;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        font-size: 11px;
+        color: var(--text-muted);
+        padding: 4px 8px;
+        cursor: pointer;
+      }
+      .mobile-nav button.active {
+        color: var(--text);
+        font-weight: 700;
+      }
+      .mobile-nav button span:first-child { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-badge">Sessione Gennaio</span>
+        <h1>Studio Esami</h1>
+        <p>Storia · Moda · Arte Contemporanea</p>
+      </div>
+
+      <nav class="nav-list" id="sidebar-nav">
+        <button class="nav-btn active" data-view="dashboard"><span class="nav-icon">🏠</span> Panoramica</button>
+        <button class="nav-btn" data-view="notes"><span class="nav-icon">📖</span> Appunti Completi</button>
+        <button class="nav-btn" data-view="flashcards"><span class="nav-icon">🗂️</span> Flashcard</button>
+        <button class="nav-btn" data-view="quiz"><span class="nav-icon">✍️</span> Quiz & Simulazioni</button>
+        <button class="nav-btn" data-view="timeline"><span class="nav-icon">⏳</span> Linea del Tempo</button>
+        <button class="nav-btn" data-view="glossary"><span class="nav-icon">🔤</span> Glossario</button>
+      </nav>
+
+      <div class="sidebar-widget">
+        <div class="pomo-title">
+          <span>Timer Pomodoro</span>
+          <span id="pomo-mode" style="font-size:11px;">Studio</span>
+        </div>
+        <div class="pomo-time" id="pomo-display">25:00</div>
+        <div class="pomo-controls">
+          <button class="btn btn-primary btn-sm" id="pomo-toggle" style="flex:1;">Avvia</button>
+          <button class="btn btn-sm" id="pomo-reset" title="Reset">↺</button>
+          <button class="btn btn-sm" id="pomo-switch" title="Cambia Studio/Pausa">☕</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="global-search" placeholder="Cerca concetti, artisti, stilisti, date (es. Dior, 1968, Duchamp)..." />
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-sm" id="open-backup-modal">💾 Salva / Ripristina</button>
+        </div>
+      </header>
+
+      <main class="content" id="main-content"></main>
+    </div>
+  </div>
+
+  <nav class="mobile-nav" id="mobile-nav">
+    <button class="active" data-view="dashboard"><span>🏠</span><span>Home</span></button>
+    <button data-view="notes"><span>📖</span><span>Appunti</span></button>
+    <button data-view="flashcards"><span>🗂️</span><span>Card</span></button>
+    <button data-view="quiz"><span>✍️</span><span>Quiz</span></button>
+    <button data-view="timeline"><span>⏳</span><span>Storia</span></button>
+    <button data-view="glossary"><span>🔤</span><span>Glossario</span></button>
+  </nav>
+
+  <div class="modal-backdrop" id="backup-modal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h3 style="font-family:var(--font-serif);font-size:20px;">Backup Progressi & Appunti</h3>
+        <button class="btn btn-sm" id="close-backup-modal">✕</button>
+      </div>
+      <p style="font-size:14px;color:var(--text-muted);margin-bottom:16px;">
+        I tuoi progressi (capitoli studiati, flashcard imparate, punteggi quiz, date esami e note personali) vengono salvati automaticamente su questo dispositivo. Puoi esportarli in un file per trasferirli su un altro dispositivo.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px;">
+        <button class="btn btn-primary" id="export-btn">⬇️ Esporta progressi (.json)</button>
+        <label class="btn" style="cursor:pointer;">
+          ⬆️ Importa progressi (.json)
+          <input type="file" id="import-input" accept=".json" style="display:none;" />
+        </label>
+      </div>
+      <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;">
+      <button class="btn btn-warning btn-sm" id="reset-btn">🗑️ Azzera tutti i progressi</button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATI DEL CORSO (Storia Contemporanea, Moda Contemporanea, Arte Contemporanea)
+    // =========================================================================
+    const SUBJECTS = {
+      storia: { id: "storia", name: "Storia Contemporanea", short: "Storia", color: "#b91c1c" },
+      moda:   { id: "moda",   name: "Storia della Moda",    short: "Moda",   color: "#9d174d" },
+      arte:   { id: "arte",   name: "Storia dell'Arte",     short: "Arte",   color: "#1d4ed8" }
+    };
+
+    const CHAPTERS = [
+      // ---------------- STORIA CONTEMPORANEA ----------------
+      {
+        id: "storia-1",
+        subject: "storia",
+        era: "1815–1871",
+        title: "Restaurazione, Rivoluzioni e Unificazioni Nazionali",
+        sections: [
+          {
+            heading: "Il Congresso di Vienna (1814–1815) e la Restaurazione",
+            paragraphs: [
+              "Dopo la sconfitta di Napoleone a Waterloo (1815), le potenze vincitrici (Austria, Russia, Prussia, Gran Bretagna) si riuniscono al Congresso di Vienna guidato dal cancelliere austriaco Klemens von Metternich. L'obiettivo è ristabilire l'ordine prerivoluzionario basandosi su due principi cardine: il principio di legittimità (ritorno dei sovrani legittimi sui troni) e il principio di equilibrio (impedire che una singola potenza domini l'Europa).",
+              "Nasce la Santa Alleanza (Austria, Prussia, Russia) per reprimere i moti liberali e nazionali."
+            ]
+          },
+          {
+            heading: "I Moti del '20-'21, del '30-'31 e il 1848 (Primavera dei Popoli)",
+            bullets: [
+              "1820-21 e 1830-31: insurrezioni carbonare in Italia e Spagna; in Francia la Rivoluzione di Luglio (1830) porta al trono Luigi Filippo d'Orléans («re borghese»); indipendenza del Belgio e della Grecia.",
+              "1848: ondata rivoluzionaria in tutta Europa spinta da crisi economica, richieste di costituzioni liberali e identità nazionali. In Francia nasce la Seconda Repubblica (poi Napoleone III nel 1852).",
+              "In Italia Carlo Alberto concede lo Statuto Albertino (1848) e combatte la Prima Guerra d'Indipendenza. Nel 1848 Marx ed Engels pubblicano il Manifesto del Partito Comunista."
+            ]
+          },
+          {
+            heading: "Seconda Rivoluzione Industriale e Unificazioni (1861 e 1871)",
+            paragraphs: [
+              "L'Italia raggiunge l'unificazione il 17 marzo 1861 grazie all'azione diplomatica di Cavour (alleanza con la Francia nella Seconda Guerra d'Indipendenza) e all'impresa dei Mille di Garibaldi (1860). Roma diventa capitale nel 1870 (Breccia di Porta Pia).",
+              "La Germania viene unificata nel 1871 dal cancelliere prussiano Otto von Bismarck («ferro e sangue») dopo le vittorie contro Danimarca, Austria e Francia (battaglia di Sedan, fine del Secondo Impero francese e Comune di Parigi)."
+            ]
+          }
+        ],
+        remember: [
+          "1815: Congresso di Vienna (legittimità + equilibrio).",
+          "1848: Primavera dei Popoli, Statuto Albertino, Manifesto Comunista.",
+          "1861: Regno d'Italia (Vittorio Emanuele II); 1870: Breccia di Porta Pia.",
+          "1871: Nascita dell'Impero Tedesco (Secondo Reich) con Bismarck."
+        ],
+        links: [
+          { id: "moda-1", label: "Moda: Worth e la nascita dell'Haute Couture (1858)" },
+          { id: "arte-1", label: "Arte: Realismo di Courbet (1848) e Macchiaioli" }
+        ]
+      },
+      {
+        id: "storia-2",
+        subject: "storia",
+        era: "1870–1918",
+        title: "Imperialismo, Belle Époque e Prima Guerra Mondiale",
+        sections: [
+          {
+            heading: "Seconda Rivoluzione Industriale, Società di Massa e Imperialismo",
+            paragraphs: [
+              "Tra il 1870 e il 1914 si sviluppano acciaio, elettricità, chimica e motore a scoppio. L'organizzazione del lavoro cambia con il taylorismo e la catena di montaggio (fordismo). Cresce la società di massa: istruzione elementare obbligatoria, stampa popolare, partiti socialisti (SPD, PSI) e movimento suffragista.",
+              "Le potenze europee si lanciano nella corsa alle colonie: alla Conferenza di Berlino (1884-85) viene spartita l'Africa."
+            ]
+          },
+          {
+            heading: "La Prima Guerra Mondiale (1914–1918)",
+            bullets: [
+              "Cause: rivalità franco-tedesca, corsa agli armamenti, tensioni nei Balcani. Scintilla: attentato di Sarajevo (28 giugno 1914) all'arciduca Francesco Ferdinando.",
+              "Schieramenti: Imperi Centrali (Germania, Austria-Ungheria, Impero Ottomano) contro Triplice Intesa (Francia, Gran Bretagna, Russia, poi Italia dal 1915 con il Patto di Londra e USA dal 1917).",
+              "Guerra di posizione e trincea (Verdun, Somme, Isonzo): prima guerra industriale totale, con gas, carri armati, aviazione e mobilitazione del «fronte interno».",
+              "1917, l'anno della svolta: Rivoluzione Russa (Febbraio abdicazione dello Zar; Ottobre presa del potere dei Bolscevichi di Lenin e pace di Brest-Litovsk); ingresso degli USA; disfatta italiana a Caporetto (ottobre 1917), seguita dalla resistenza sul Piave e vittoria a Vittorio Veneto (1918)."
+            ]
+          }
+        ],
+        remember: [
+          "1884-85: Conferenza di Berlino (spartizione dell'Africa).",
+          "1914-1918: Grande Guerra. Italia entra nel maggio 1915 (Patto di Londra).",
+          "1917: Rivoluzione Russa (Lenin), ingresso USA, Caporetto.",
+          "1918: 14 Punti di Wilson, crollo degli imperi centrali."
+        ],
+        links: [
+          { id: "moda-1", label: "Moda: Belle Époque e liberazione dal corsetto (Poiret)" },
+          { id: "arte-2", label: "Arte: Cubismo e Futurismo (esaltazione della guerra)" }
+        ]
+      },
+      {
+        id: "storia-3",
+        subject: "storia",
+        era: "1919–1939",
+        title: "Crisi del '29 e L'Età dei Totalitarismi",
+        sections: [
+          {
+            heading: "Dopoguerra, Biennio Rosso e Fascismo in Italia",
+            paragraphs: [
+              "Il Trattato di Versailles (1919) impone alla Germania riparazioni durissime. In Italia si diffonde il mito della «vittoria mutilata» (D'Annunzio occupa Fiume). Dopo il Biennio Rosso (1919-20), Benito Mussolini sfrutta la paura della rivoluzione e fonda i Fasci di Combattimento (1919) e il PNF (1921).",
+              "Con la Marcia su Roma (28 ottobre 1922) Mussolini ottiene l'incarico di governo. Dopo il delitto Matteotti (1924) e le Leggi Fascistissime (1925-26), l'Italia diventa una dittatura a partito unico. Nel 1929 firma i Patti Lateranensi con la Chiesa; nel 1935-36 invade l'Etiopia; nel 1938 promulga le Leggi Razziali."
+            ]
+          },
+          {
+            heading: "Crisi del 1929, Nazismo e Stalinismo",
+            bullets: [
+              "Crisi del '29: il crollo di Wall Street (24 ottobre 1929) genera una depressione globale. Negli USA F.D. Roosevelt risponde dal 1933 con il New Deal (intervento statale e welfare).",
+              "Nazismo in Germania: la crisi travolge la Repubblica di Weimar. Adolf Hitler diventa cancelliere nel gennaio 1933, instaura il Terzo Reich, sopprime le opposizioni e avvia la persecuzione antisemita (Leggi di Norimberga 1935, Notte dei Cristalli 1938).",
+              "Stalinismo in URSS: dopo la morte di Lenin (1924), Stalin impone l'industrializzazione forzata (piani quinquennali), la collettivizzazione delle terre e il terrore delle Grandi Purghe e dei Gulag."
+            ]
+          }
+        ],
+        remember: [
+          "1922: Marcia su Roma. 1925-26: Leggi Fascistissime. 1929: Patti Lateranensi.",
+          "1929: Crollo di Wall Street -> New Deal di Roosevelt (1933).",
+          "1933: Hitler cancelliere. 1935: Leggi di Norimberga.",
+          "1936-39: Guerra Civile Spagnola (Franco vs Repubblica), laboratorio della II Guerra Mondiale."
+        ],
+        links: [
+          { id: "moda-2", label: "Moda: Anni '20-'30, Chanel, Schiaparelli e moda autarchica" },
+          { id: "arte-3", label: "Arte: Dada, Surrealismo e «Arte degenerata» sotto il Nazismo" }
+        ]
+      },
+      {
+        id: "storia-4",
+        subject: "storia",
+        era: "1939–1945",
+        title: "La Seconda Guerra Mondiale e la Shoah",
+        sections: [
+          {
+            heading: "Dallo Scoppio del Conflitto alla Guerra Totale",
+            paragraphs: [
+              "Dopo l'annessione dell'Austria (Anschluss) e dei Sudeti (Conferenza di Monaco, 1938), la Germania firma il patto di non aggressione Molotov-Ribbentrop con l'URSS e invade la Polonia il 1° settembre 1939: inizia la Seconda Guerra Mondiale.",
+              "Con la guerra lampo (Blitzkrieg) Hitler conquista Danimarca, Norvegia, Benelux e Francia (giugno 1940: governo collaborazionista di Vichy). L'Italia entra in guerra il 10 giugno 1940. La Gran Bretagna di Winston Churchill resiste nella Battaglia d'Inghilterra."
+            ]
+          },
+          {
+            heading: "La Svolta del 1941-43, la Shoah e la Fine della Guerra",
+            bullets: [
+              "1941: la guerra diventa mondiale con l'Operazione Barbarossa (invasione tedesca dell'URSS, giugno) e l'attacco giapponese a Pearl Harbor (7 dicembre), che porta gli USA in guerra.",
+              "La Shoah: pianificazione sistematica dello sterminio degli ebrei europei («Soluzione Finale», Conferenza di Wannsee, 1942) nei campi di sterminio (Auschwitz-Birkenau, Treblinka, Sobibor). Circa 6 milioni di vittime.",
+              "1942-43: vittorie alleate a El Alamein, Midway e Stalingrado. Sbarco in Sicilia (luglio 1943), caduta di Mussolini (25 luglio), armistizio dell'8 settembre 1943, nascita della Repubblica Sociale Italiana (Salò) al Nord e della Resistenza partigiana (CLN).",
+              "1944-45: Sbarco in Normandia (6 giugno 1944), liberazione dell'Italia (25 aprile 1945), suicidio di Hitler e resa tedesca (maggio 1945). Bombe atomiche su Hiroshima e Nagasaki (6 e 9 agosto 1945). Nasce l'ONU."
+            ]
+          }
+        ],
+        remember: [
+          "1° settembre 1939: invasione della Polonia. 10 giugno 1940: entra l'Italia.",
+          "1941: Operazione Barbarossa (URSS) e Pearl Harbor (USA).",
+          "1943: 25 luglio (cade Mussolini), 8 settembre (armistizio), inizio Resistenza.",
+          "1945: 25 aprile Liberazione, agosto Hiroshima/Nagasaki, nascita ONU."
+        ],
+        links: [
+          { id: "moda-3", label: "Moda: Razionamento bellico e nascita dello Sportswear USA" },
+          { id: "arte-4", label: "Arte: Spostamento della capitale artistica da Parigi a New York" }
+        ]
+      },
+      {
+        id: "storia-5",
+        subject: "storia",
+        era: "1945–1973",
+        title: "Guerra Fredda, Decolonizzazione e Il '68",
+        sections: [
+          {
+            heading: "Il Mondo Bipolare (USA vs URSS)",
+            paragraphs: [
+              "Il mondo si divide in due blocchi contrapposti («Cortina di ferro», Churchill). Gli USA lanciano la Dottrina Truman e il Piano Marshall (1947) per la ricostruzione europea e fondano la NATO (1949); l'URSS risponde con il Comecon e il Patto di Varsavia (1955).",
+              "Momenti di massima tensione: Blocco di Berlino (1948-49), Guerra di Corea (1950-53), costruzione del Muro di Berlino (1961), Crisi dei missili di Cuba (1962), Guerra del Vietnam (1964-75)."
+            ]
+          },
+          {
+            heading: "Italia Repubblicana, Decolonizzazione e il Sessantotto",
+            bullets: [
+              "Italia: 2 giugno 1946 referendum Repubblica/Monarchia e voto alle donne; 1° gennaio 1948 entra in vigore la Costituzione. Egemonia DC (De Gasperi), poi Miracolo Economico (1958-63) e governi di centro-sinistra.",
+              "Decolonizzazione: indipendenza dell'India (1947, Gandhi), Conferenza di Bandung dei Paesi non allineati (1955), guerra d'Algeria (1954-62), nascita di Israele (1948) e conflitto arabo-israeliano.",
+              "Il 1968: contestazione giovanile e studentesca globale contro autoritarismo, guerra in Vietnam e società dei consumi. In Italia segue l'Autunno Caldo operaio (1969) e lo Statuto dei Lavoratori (1970), insieme alle conquiste femministe (divorzio 1970, aborto 1978)."
+            ]
+          }
+        ],
+        remember: [
+          "1946: Repubblica italiana e suffragio universale. 1948: Costituzione.",
+          "1947: Piano Marshall. 1949: NATO. 1955: Patto di Varsavia e Bandung.",
+          "1961: Muro di Berlino. 1962: Crisi di Cuba.",
+          "1968-69: Contestazione studentesca e Autunno Caldo."
+        ],
+        links: [
+          { id: "moda-4", label: "Moda: Giovani, Minigonna, Swinging London e Prêt-à-Porter" },
+          { id: "arte-5", label: "Arte: Pop Art, Arte Povera e Arte Concettuale" }
+        ]
+      },
+      {
+        id: "storia-6",
+        subject: "storia",
+        era: "1973–Oggi",
+        title: "Crisi degli anni '70, Fine della Guerra Fredda e Globalizzazione",
+        sections: [
+          {
+            heading: "Dalla Crisi Petrolifera al Neoliberismo",
+            paragraphs: [
+              "Nel 1973 la guerra dello Yom Kippur provoca il primo shock petrolifero, ponendo fine ai «trent'anni gloriosi» di crescita. L'Occidente vive la stagflazione (stagnazione + inflazione). Negli anni '80 si afferma il modello neoliberista con Margaret Thatcher (UK) e Ronald Reagan (USA): deregolamentazione, tagli fiscali e ridimensionamento del welfare.",
+              "In Italia sono gli «Anni di Piombo»: terrorismo nero (strage di Piazza Fontana 1969, Bologna 1980) e rosso (Brigate Rosse, rapimento e uccisione di Aldo Moro nel 1978, che chiude la stagione del Compromesso Storico)."
+            ]
+          },
+          {
+            heading: "Il 1989, la Seconda Repubblica e il Mondo Globale",
+            bullets: [
+              "URSS: Michail Gorbaciov avvia dal 1985 le riforme di Perestrojka (ristrutturazione economica) e Glasnost (trasparenza). Il blocco sovietico crolla: 9 novembre 1989 cade il Muro di Berlino; nel dicembre 1991 si scioglie l'URSS.",
+              "Italia 1992-94: l'inchiesta Mani Pulite (Tangentopoli) travolge i partiti storici (DC, PSI), portando alla «Seconda Repubblica».",
+              "Unione Europea: Trattato di Maastricht (1992) crea l'UE; introduzione dell'Euro (1999/2002).",
+              "XXI secolo: attentati dell'11 settembre 2001 (guerre in Afghanistan e Iraq), crisi finanziaria del 2008, rivoluzione digitale, globalizzazione e ascesa della Cina."
+            ]
+          }
+        ],
+        remember: [
+          "1973: Shock petrolifero. 1978: Caso Aldo Moro.",
+          "1989: Caduta del Muro di Berlino. 1991: Fine dell'URSS.",
+          "1992: Tangentopoli in Italia e Trattato di Maastricht (UE).",
+          "2001: 11 settembre; 2008: Crisi finanziaria globale."
+        ],
+        links: [
+          { id: "moda-5", label: "Moda: Anni '80 (Armani, Versace) e Globalizzazione/Fast Fashion" },
+          { id: "arte-6", label: "Arte: Postmoderno, Transavanguardia e Arte Globale" }
+        ]
+      },
+
+      // ---------------- STORIA DELLA MODA CONTEMPORANEA ----------------
+      {
+        id: "moda-1",
+        subject: "moda",
+        era: "1858–1914",
+        title: "Nascita dell'Haute Couture: da Worth a Poiret",
+        sections: [
+          {
+            heading: "Charles Frederick Worth e l'invenzione della Haute Couture",
+            paragraphs: [
+              "Nel 1858 l'inglese Charles Frederick Worth apre la sua maison al numero 7 di Rue de la Paix a Parigi. È considerato il padre dell'Alta Moda (Haute Couture) perché trasforma il sarto da semplice esecutore al servizio della cliente in un artista-creatore autonomo.",
+              "Worth introduce innovazioni fondamentali: l'etichetta firmata cucita dentro l'abito, la presentazione di collezioni stagionali su modelle viventi (sosies) anziché su manichini, e la fondazione nel 1868 della Chambre Syndicale de la Couture Parisienne per tutelare l'alta sartoria."
+            ]
+          },
+          {
+            heading: "Silhouette Ottocentesche e la Liberazione di Paul Poiret",
+            bullets: [
+              "Seconda metà dell'800: dalla crinolina a gabbia (anni '50-'60) alla tournure (anni '70-'80) fino alla silhouette a «S» della Belle Époque (corsetto rigido che spinge il busto in avanti e i fianchi indietro).",
+              "Paul Poiret (dal 1903-1906): compie la prima grande rivoluzione del Novecento abolendo il corsetto e proponendo abiti a vita alta ispirati allo stile Impero.",
+              "Orientalismo e colore: influenzato dai Balletti Russi di Diaghilev (1909), Poiret sostituisce i toni pastello della Belle Époque con colori violenti (viola, arancio, verde smeraldo), introduce la jupe-culotte e collabora con artisti (Raoul Dufy per i tessuti, Paul Iribe per le illustrazioni).",
+              "Mariano Fortuny (1907): a Venezia crea l'abito Delphos in seta finemente plissettata, senza cuciture costrittive, ispirato all'Auriga di Delfi."
+            ]
+          }
+        ],
+        remember: [
+          "1858: Worth apre a Parigi -> nascita Haute Couture, firma, collezioni stagionali.",
+          "1868: Chambre Syndicale de la Couture.",
+          "1906 ca.: Paul Poiret elimina il corsetto; orientalismo e Balletti Russi.",
+          "Mariano Fortuny: abito Delphos in seta plissettata."
+        ],
+        links: [
+          { id: "storia-1", label: "Storia: Seconda Rivoluzione Industriale e società borghese" },
+          { id: "arte-2", label: "Arte: I colori accesi dei Fauves (Matisse) paralleli a Poiret" }
+        ]
+      },
+      {
+        id: "moda-2",
+        subject: "moda",
+        era: "1918–1939",
+        title: "Anni '20 e '30: Chanel, Vionnet e Schiaparelli",
+        sections: [
+          {
+            heading: "Gli Anni Ruggenti, la Garçonne e Coco Chanel",
+            paragraphs: [
+              "Con la Prima Guerra Mondiale le donne entrano nel mondo del lavoro: gli abiti si accorciano e si semplificano. Negli anni '20 nasce l'ideale della «garçonne» (o flapper): silhouette tubolare, seno piatto, vita bassa, capelli corti à la garçonne, gonne fino al ginocchio.",
+              "Gabrielle «Coco» Chanel incarna questa modernità con la sua «povertà di lusso»: porta nella couture tessuti umili e maschili come il jersey e il tweed, lancia nel 1926 la Petite Robe Noire (il tubino nero, definito da Vogue la «Ford» della moda per la sua democraticità), il profumo Chanel N°5 (1921) e la bigiotteria esibita."
+            ]
+          },
+          {
+            heading: "Vionnet e il Dialogo con l'Arte di Elsa Schiaparelli",
+            bullets: [
+              "Madeleine Vionnet: definita «l'architetto della moda», perfeziona il taglio di sbieco (bias cut) che fascia il corpo con fluidità naturale senza bisogno di bottoni o chiusure rigide.",
+              "Jean Patou: pioniere dello sportswear elegante, veste la tennista Suzanne Lenglen.",
+              "Elsa Schiaparelli (anni '30): la grande rivale di Chanel. Porta il Surrealismo nella moda collaborando con Salvador Dalí (Abito Aragosta, Cappello Scarpa, Abito Scheletro) e Jean Cocteau. Introduce il colore «Rosa Shocking», le chiusure lampo a vista, le spalline imbottite e i maglioni trompe-l'œil."
+            ]
+          }
+        ],
+        remember: [
+          "Chanel: jersey, tweed, Petite Robe Noire (1926), Chanel N°5 (1921), stile garçonne.",
+          "Madeleine Vionnet: taglio di sbieco (bias cut).",
+          "Elsa Schiaparelli: Surrealismo (Dalí), Abito Aragosta, Rosa Shocking, zip a vista."
+        ],
+        links: [
+          { id: "storia-3", label: "Storia: Anni '20-'30 tra emancipazione e crisi del '29" },
+          { id: "arte-3", label: "Arte: Surrealismo di Dalí e Cocteau" }
+        ]
+      },
+      {
+        id: "moda-3",
+        subject: "moda",
+        era: "1940–1959",
+        title: "Guerra, New Look di Dior e Nascita della Moda Italiana",
+        sections: [
+          {
+            heading: "La Moda in Guerra e l'Ascesa degli Stati Uniti",
+            paragraphs: [
+              "Durante la Seconda Guerra Mondiale Parigi è isolata dall'occupazione nazista. In Gran Bretagna viene introdotto il programma Utility Clothing (limiti rigidi su metri di tessuto, bottoni e tasche); in Italia il regime fascista impone l'autarchia tessile (fibre sintetiche come il Lanital, suole in sughero di Salvatore Ferragamo).",
+              "Tagliati fuori da Parigi, gli Stati Uniti sviluppano una propria identità basata sullo sportswear pratico e accessibile (Claire McCardell, «American Look»)."
+            ]
+          },
+          {
+            heading: "Il New Look (1947) e la Sala Bianca di Firenze (1951)",
+            bullets: [
+              "Christian Dior (12 febbraio 1947): con la collezione Corolle (ribattezzata «New Look» da Carmel Snow di Harper's Bazaar), Dior riporta il lusso e la femminilità opulenta: spalle arrotondate, vita strizzata a vespa, fianchi imbottiti e gonne lunghissime e ampie (fino a 20 metri di tessuto).",
+              "Cristóbal Balenciaga: negli anni '50 scolpisce volumi architettonici indipendenti dal corpo (linea a sacco, tunica, baby-doll).",
+              "Nascita della Moda Italiana (1951): il 12 febbraio 1951 il marchese Giovan Battista Giorgini organizza a Firenze (Villa Torrigiani, poi dal 1952 nella Sala Bianca di Palazzo Pitti) la prima sfilata collettiva italiana davanti ai compratori americani, lanciando Emilio Pucci, le Sorelle Fontana, Simonetta, Capucci."
+            ]
+          }
+        ],
+        remember: [
+          "Guerra: Utility Clothing (UK), Autarchia (Italia), American Look (McCardell).",
+          "1947: New Look di Christian Dior (collezione Corolle) -> ritorno al lusso.",
+          "1951: Sfilata di G.B. Giorgini a Firenze -> nascita ufficiale della Moda Italiana."
+        ],
+        links: [
+          { id: "storia-4", label: "Storia: Seconda Guerra Mondiale e dopoguerra" },
+          { id: "storia-5", label: "Storia: Piano Marshall e Miracolo Economico italiano" }
+        ]
+      },
+      {
+        id: "moda-4",
+        subject: "moda",
+        era: "1960–1979",
+        title: "Giovani, Prêt-à-Porter, Space Age e Punk",
+        sections: [
+          {
+            heading: "La Rivoluzione Giovanile e il Prêt-à-Porter",
+            paragraphs: [
+              "Negli anni '60 il baricentro della moda si sposta dall'atelier elitario parigino alla strada e ai giovani (baby boomer). Nasce il Prêt-à-Porter: abbigliamento prodotto industrialmente in taglie standard ma firmato da stilisti, di alta qualità e pronto da indossare.",
+              "A Londra (Swinging London, Carnaby Street), Mary Quant lancia la minigonna (1964-65), simbolo di emancipazione sessuale e dinamismo giovanile."
+            ]
+          },
+          {
+            heading: "Space Age, Yves Saint Laurent e Controculture anni '70",
+            bullets: [
+              "Space Age Fashion: André Courrèges (stivaletti bianchi, linee geometriche), Pierre Cardin e Paco Rabanne (abiti in dischi di metallo e plastica) interpretano la corsa allo spazio.",
+              "Yves Saint Laurent: trasforma il guardaroba femminile prendendo in prestito capi maschili (Le Smoking, 1966; la giacca sahariana) e dialogando con l'arte (abito Mondrian, 1965).",
+              "Anni '70: stile Hippie/etnico (rifiuto della moda borghese) e, dal 1976-77 a Londra, il Punk guidato da Vivienne Westwood e Malcolm McLaren (negozio Sex): strappi, pelle, spille da balia, slogan provocatori. In Italia emerge il prêt-à-porter milanese (Missoni, Krizia, Fiorucci)."
+            ]
+          }
+        ],
+        remember: [
+          "Anni '60: passaggio dall'Haute Couture al Prêt-à-Porter.",
+          "Mary Quant: minigonna e Swinging London.",
+          "Space Age: Courrèges, Cardin, Paco Rabanne.",
+          "Yves Saint Laurent: Abito Mondrian (1965), Le Smoking (1966).",
+          "1976-77: Punk di Vivienne Westwood."
+        ],
+        links: [
+          { id: "storia-5", label: "Storia: Il '68 e la contestazione giovanile" },
+          { id: "arte-5", label: "Arte: Pop Art, Optical Art e Minimalismo" }
+        ]
+      },
+      {
+        id: "moda-5",
+        subject: "moda",
+        era: "1980–1989",
+        title: "Anni '80: Made in Italy, Power Dressing e Giapponesi a Parigi",
+        sections: [
+          {
+            heading: "Il Trionfo di Milano e il Power Dressing",
+            paragraphs: [
+              "Negli anni '80 Milano supera Firenze e diventa la capitale mondiale del prêt-à-porter grazie alla sinergia tra stilisti e industria tessile. La donna entra nei ruoli dirigenziali e adotta il «Power Dressing» (spalle larghe e imbottite, tailleur autorevoli).",
+              "Giorgio Armani rivoluziona la giacca maschile e femminile destrutturandola (toglie imbottiture rigide e fodere, creando una fluidità elegante in colori neutri come il greige; veste Richard Gere in American Gigolò, 1980). All'opposto, Gianni Versace esalta il corpo con opulenza, oro, stampe barocche e l'era delle Top Model. Franco Moschino usa l'ironia per criticare il consumismo della moda."
+            ]
+          },
+          {
+            heading: "La Rivoluzione Giapponese a Parigi (1981–1982)",
+            paragraphs: [
+              "Mentre l'Occidente celebra il corpo tonico e il lusso, Rei Kawakubo (Comme des Garçons) e Yohji Yamamoto debuttano a Parigi proponendo una rottura radicale: abiti neri, asimmetrici, stratificati, con buchi e cuciture a vista, ispirati all'estetica giapponese wabi-sabi (bellezza dell'imperfezione) che non segue le curve del corpo. Issey Miyake sperimenta la tecnologia tessile (plissettatura termica in Pleats Please)."
+            ]
+          }
+        ],
+        remember: [
+          "Milano capitale del prêt-à-porter negli anni '80.",
+          "Giorgio Armani: giacca destrutturata, greige, Power Dressing.",
+          "Gianni Versace: massimalismo, barocco, supermodelle.",
+          "1981-82: Rei Kawakubo (Comme des Garçons) e Yohji Yamamoto portano il decostruttivismo giapponese a Parigi."
+        ],
+        links: [
+          { id: "storia-6", label: "Storia: Anni '80, neoliberismo e cultura edonista" },
+          { id: "arte-6", label: "Arte: Ritorno all'espressione (Transavanguardia, Basquiat)" }
+        ]
+      },
+      {
+        id: "moda-6",
+        subject: "moda",
+        era: "1990–Oggi",
+        title: "Minimalismo, Concettualismo, Lusso Globale e Fast Fashion",
+        sections: [
+          {
+            heading: "Anni '90: Margiela, Anversa e Minimalismo",
+            paragraphs: [
+              "Gli anni '90 reagiscono agli eccessi degli anni '80 su due fronti: il concettualismo/decostruttivismo e il minimalismo.",
+              "Martin Margiela (formatosi vicino al gruppo degli Antwerp Six di Anversa) pratica l'anonimato, il riciclo creativo (giacche da guanti o sacchetti), le scarpe Tabi e l'etichetta bianca fissata da 4 punti. Sul fronte minimalista emergono Helmut Lang, Jil Sander, Calvin Klein e Miuccia Prada (nylon industriale e «ugly chic»)."
+            ]
+          },
+          {
+            heading: "Conglomerati del Lusso, Fast Fashion e Sostenibilità",
+            bullets: [
+              "L'era dei gruppi del lusso (LVMH, Kering): i grandi marchi storici assumono giovani stilisti-star per rilanciarsi (Tom Ford da Gucci, John Galliano da Dior, Alexander McQueen da Givenchy e poi con il proprio marchio teatrale e gotico).",
+              "XXI secolo: esplosione del Fast Fashion (Zara, H&M, poi ultra-fast fashion come Shein) con cicli produttivi rapidissimi e forte impatto ambientale.",
+              "Tendenze attuali: ibridazione tra streetwear e alta moda (Virgil Abloh da Louis Vuitton, Demna da Balenciaga), genderless, upcycling, sostenibilità e moda digitale."
+            ]
+          }
+        ],
+        remember: [
+          "Martin Margiela: decostruzione, anonimato, upcycling, etichetta bianca.",
+          "Prada: nylon e ugly chic. Jil Sander / Helmut Lang: minimalismo.",
+          "Gruppi del lusso (LVMH, Kering) e stilisti-star (McQueen, Tom Ford, Galliano).",
+          "XXI sec.: Fast Fashion vs Sostenibilità, Streetwear nel lusso (Virgil Abloh)."
+        ],
+        links: [
+          { id: "storia-6", label: "Storia: Globalizzazione e crisi ambientale" },
+          { id: "arte-6", label: "Arte: Arte concettuale contemporanea e collaborazione con la moda" }
+        ]
+      },
+
+      // ---------------- STORIA DELL'ARTE CONTEMPORANEA ----------------
+      {
+        id: "arte-1",
+        subject: "arte",
+        era: "1848–1900",
+        title: "Realismo, Impressionismo e Post-Impressionismo",
+        sections: [
+          {
+            heading: "Realismo e Manet",
+            paragraphs: [
+              "Intorno al 1848 nasce il Realismo: Gustave Courbet rifiuta i soggetti storici/mitologici per dipingere la realtà quotidiana e il lavoro (Funerale a Ornans, Gli spaccapietre) con dignità monumentale. In Italia i Macchiaioli (Fattori, Lega) studiano i rapporti di luce tramite «macchie» di colore.",
+              "Édouard Manet scardina le regole accademiche con Colazione sull'erba (1863, esposta al Salon des Refusés) e Olympia (1863): pittura piatta, contrasti netti e soggetti contemporanei senza idealizzazione."
+            ]
+          },
+          {
+            heading: "Impressionismo (1874) e Post-Impressionismo",
+            bullets: [
+              "Impressionismo: esordisce nel 1874 nello studio del fotografo Nadar a Parigi. Claude Monet (Impressione, levar del sole), Renoir, Degas, Pissarro dipingono en plein air per cogliere l'attimo fuggente della luce, con pennellate rapide e ombre colorate.",
+              "Post-Impressionismo (dal 1886): supera la pura impressione visiva. Georges Seurat sviluppa il Puntinismo (approccio scientifico al colore); Paul Cézanne cerca la struttura geometrica della natura (sfera, cilindro, cono), aprendo la strada al Cubismo; Vincent van Gogh usa il colore e la pennellata in chiave emotiva ed espressionista; Paul Gauguin ricerca il primitivismo e il sintetismo (campiture piatte e contorni netti)."
+            ]
+          }
+        ],
+        remember: [
+          "1848-50: Realismo (Courbet). 1863: Manet (Salon des Refusés).",
+          "1874: Prima mostra impressionista da Nadar (Monet, Renoir, Degas).",
+          "Post-Impressionisti: Cézanne (struttura), Seurat (puntini), Van Gogh (emozione), Gauguin (primitivismo)."
+        ],
+        links: [
+          { id: "storia-1", label: "Storia: 1848 e trasformazione borghese delle città" },
+          { id: "moda-1", label: "Moda: La Parigi della Belle Époque ritratta dagli Impressionisti" }
+        ]
+      },
+      {
+        id: "arte-2",
+        subject: "arte",
+        era: "1905–1915",
+        title: "Avanguardie Storiche I: Espressionismo, Cubismo, Futurismo",
+        sections: [
+          {
+            heading: "Espressionismo: Fauves e Die Brücke",
+            paragraphs: [
+              "Nel 1905 nascono quasi contemporaneamente due movimenti espressionisti: in Francia i Fauves («belve», guidati da Henri Matisse con La gioia di vivere e La danza), caratterizzati da un colore puro, violento e antinaturalistico; in Germania il gruppo Die Brücke («Il Ponte», Ernst Ludwig Kirchner), più cupo, spigoloso e critico verso la società borghese.",
+              "Nel 1911 a Monaco Wassily Kandinskij e Franz Marc fondano Der Blaue Reiter («Il Cavaliere Azzurro»): Kandinskij giunge all'Astrattismo lirico (Primo acquerello astratto, Lo spirituale nell'arte), liberando la pittura da ogni riferimento figurativo."
+            ]
+          },
+          {
+            heading: "Cubismo (1907) e Futurismo (1909)",
+            bullets: [
+              "Cubismo: inaugurato da Pablo Picasso con Les Demoiselles d'Avignon (1907) e sviluppato con Georges Braque. Nel Cubismo analitico (1909-12) l'oggetto è scomposto su più piani simultanei e la tavolozza è quasi monocroma; nel Cubismo sintetico (dal 1912) tornano i colori e si usano collage e papier collé.",
+              "Futurismo: lanciato il 20 febbraio 1909 da Filippo Tommaso Marinetti con il Manifesto su Le Figaro. Esalta velocità, industria, modernità e guerra. Principali artisti: Umberto Boccioni (Forme uniche della continuità nello spazio, La città che sale), Giacomo Balla, Carlo Carrà, Antonio Sant'Elia (architettura)."
+            ]
+          }
+        ],
+        remember: [
+          "1905: Fauves (Matisse, colore gioioso) e Die Brücke (Kirchner, disagio).",
+          "1907: Les Demoiselles d'Avignon (Picasso) -> Cubismo (analitico vs sintetico).",
+          "1909: Manifesto del Futurismo (Marinetti); Boccioni, Balla.",
+          "1910-11: Kandinskij e la nascita dell'Astrattismo."
+        ],
+        links: [
+          { id: "storia-2", label: "Storia: Seconda Rivoluzione Industriale e interventismo (1914-15)" },
+          { id: "moda-1", label: "Moda: Colori Fauves e abiti futuristi di Giacomo Balla" }
+        ]
+      },
+      {
+        id: "arte-3",
+        subject: "arte",
+        era: "1916–1939",
+        title: "Dada, Metafisica, Astrattismo Geometrico e Surrealismo",
+        sections: [
+          {
+            heading: "Dadaismo (1916) e Pittura Metafisica",
+            paragraphs: [
+              "In piena Prima Guerra Mondiale, nel 1916 al Cabaret Voltaire di Zurigo nasce il Dadaismo (Tristan Tzara, Hans Arp): rifiuto totale della razionalità borghese che ha causato la guerra, esaltazione del caso, del nonsense e dell'anti-arte.",
+              "A New York Marcel Duchamp inventa il ready-made (oggetti comuni prelevati ed elevati ad arte per scelta intellettuale dell'artista): Ruota di bicicletta (1913) e Fontana (orinatoio firmato «R. Mutt», 1917). In Italia, Giorgio de Chirico crea la Pittura Metafisica (Le muse inquietanti): piazze silenziose, prospettive impossibili, manichini ed enigmi."
+            ]
+          },
+          {
+            heading: "Astrattismo Geometrico e Surrealismo (1924)",
+            bullets: [
+              "Suprematismo (Russia, 1915): Kazimir Malevič riduce la pittura alla pura sensibilità geometrica (Quadrato nero su fondo bianco).",
+              "Neoplasticismo / De Stijl (Olanda, 1917): Piet Mondrian e Theo van Doesburg usano solo linee verticali/orizzontali e colori primari (rosso, giallo, blu + bianco, nero, grigio).",
+              "Bauhaus (1919-1933): scuola di arte e design fondata da Walter Gropius in Germania (docenti: Klee, Kandinskij, Moholy-Nagy), chiusa dal nazismo.",
+              "Surrealismo (1924): Manifesto di André Breton. Ispirato alla psicoanalisi di Freud, esplora sogno, inconscio e automatismo psichico. Due filoni: figurativo/onirico (Salvador Dalí, René Magritte con Ceci n'est pas une pipe) e astratto/biomorfo (Joan Miró, Max Ernst)."
+            ]
+          }
+        ],
+        remember: [
+          "1916: Dadaismo (Zurigo). Marcel Duchamp -> Ready-made (Fontana, 1917).",
+          "De Chirico: Pittura Metafisica.",
+          "Malevič (Quadrato nero, 1915) e Mondrian (De Stijl, griglie e colori primari).",
+          "1924: Surrealismo (Breton, Dalí, Magritte, Miró)."
+        ],
+        links: [
+          { id: "storia-3", label: "Storia: Tra le due guerre, Freud e totalitarismi" },
+          { id: "moda-2", label: "Moda: Elsa Schiaparelli e Dalí (Surrealismo nella moda)" }
+        ]
+      },
+      {
+        id: "arte-4",
+        subject: "arte",
+        era: "1945–1959",
+        title: "Dopoguerra: Espressionismo Astratto e Informale",
+        sections: [
+          {
+            heading: "La Scuola di New York e l'Espressionismo Astratto",
+            paragraphs: [
+              "Con la fuga di molti artisti europei dal nazismo, dopo il 1945 New York sostituisce Parigi come capitale mondiale dell'arte. Nasce l'Espressionismo Astratto americano, diviso in due tendenze principali:",
+              "1) Action Painting: la tela diventa un'arena in cui l'artista agisce fisicamente. Jackson Pollock inventa il dripping (colatura del colore dall'alto su grandi tele stese a terra, senza centro focale: all-over); Willem de Kooning lavora con pennellate violente. 2) Color Field Painting: grandi campiture di colore meditative e spirituali (Mark Rothko, Barnett Newman)."
+            ]
+          },
+          {
+            heading: "L'Informale in Europa e in Italia",
+            bullets: [
+              "In Europa si sviluppa l'Arte Informale, segnata dal trauma della guerra (Jean Fautrier, Jean Dubuffet con l'Art Brut).",
+              "Lucio Fontana (Spazialismo): supera la bidimensionalità della tela con i Concetti spaziali, prima con i buchi (1949) e poi con i celebri tagli (Attese, dal 1958), aprendo lo spazio reale oltre il quadro.",
+              "Alberto Burri: usa materiali poveri e feriti (Sacchi di iuta, Legni, Ferri, Combustioni, Plastica) trasformando la materia in dramma ed equilibrio.",
+              "Piero Manzoni: anticipa l'arte concettuale con gli Achrome (tele bianche di caolino) e la provocazione di Merda d'artista (1961)."
+            ]
+          }
+        ],
+        remember: [
+          "Dopo il 1945: New York nuova capitale dell'arte.",
+          "Pollock: Action Painting, dripping, all-over. Rothko: Color Field.",
+          "Italia: Lucio Fontana (Spazialismo, tagli), Alberto Burri (Sacchi), Piero Manzoni (Merda d'artista)."
+        ],
+        links: [
+          { id: "storia-4", label: "Storia: Trauma della Seconda Guerra Mondiale e Guerra Fredda" },
+          { id: "moda-3", label: "Moda: Ascesa della moda americana e del Made in Italy" }
+        ]
+      },
+      {
+        id: "arte-5",
+        subject: "arte",
+        era: "1960–1979",
+        title: "Pop Art, Minimalismo, Arte Povera e Concettuale",
+        sections: [
+          {
+            heading: "Pop Art e Minimalismo negli Stati Uniti",
+            paragraphs: [
+              "Dopo il New Dada (Robert Rauschenberg, Jasper Johns), negli anni '60 esplode la Pop Art (Popular Art), che attinge all'immaginario della società dei consumi, della pubblicità, del cinema e dei fumetti. Andy Warhol trasforma il suo studio (la Factory) in una catena di montaggio artistica usando la serigrafia su icone pop (Marilyn, Campbell's Soup); Roy Lichtenstein ingrandisce i retini tipografici dei fumetti; Claes Oldenburg crea sculture giganti di oggetti quotidiani.",
+              "In reazione alla Pop Art e all'emotività, il Minimalismo (Donald Judd, Dan Flavin, Carl Andre) riduce la scultura a forme geometriche elementari, seriali e industriali, prive di qualsiasi traccia soggettiva dell'artista."
+            ]
+          },
+          {
+            heading: "Arte Povera, Concettuale, Land Art e Body Art",
+            bullets: [
+              "Arte Povera (1967, nome coniato dal critico Germano Celant): movimento italiano di portata internazionale che usa materiali umili, organici e industriali (terra, stracci, fuoco, neon) contro la mercificazione dell'arte. Protagonisti: Michelangelo Pistoletto (Venere degli stracci, quadri specchianti), Mario Merz (igloo), Jannis Kounellis, Giuseppe Penone, Alighiero Boetti.",
+              "Arte Concettuale: l'idea e il linguaggio sostituiscono l'oggetto artistico (Joseph Kosuth, One and Three Chairs, 1965; Sol LeWitt).",
+              "Land Art (interventi su larga scala nel paesaggio: Spiral Jetty di Robert Smithson, impacchettamenti di Christo) e Body Art / Performance (il corpo stesso diventa mezzo espressivo: Marina Abramović, Gina Pane)."
+            ]
+          }
+        ],
+        remember: [
+          "Pop Art: Warhol (serigrafia, Factory), Lichtenstein (fumetti).",
+          "Minimalismo: Donald Judd, Dan Flavin (tubi al neon).",
+          "1967: Arte Povera (Germano Celant; Pistoletto, Merz, Kounellis, Boetti).",
+          "Concettuale (Kosuth), Land Art (Smithson, Christo), Performance (Abramović)."
+        ],
+        links: [
+          { id: "storia-5", label: "Storia: Boom economico, società dei consumi e '68" },
+          { id: "moda-4", label: "Moda: Pop Art nella moda (abiti di carta, YSL) e antimoda" }
+        ]
+      },
+      {
+        id: "arte-6",
+        subject: "arte",
+        era: "1980–Oggi",
+        title: "Postmoderno, Transavanguardia, YBA e Arte Globale",
+        sections: [
+          {
+            heading: "Gli Anni '80: Ritorno alla Pittura e Street Art",
+            paragraphs: [
+              "Negli anni '80 il clima postmoderno recupera la figurazione, la citazione storica e il piacere della pittura. In Italia il critico Achille Bonito Oliva teorizza la Transavanguardia (Sandro Chia, Francesco Clemente, Enzo Cucchi, Nicola De Maria, Mimmo Paladino); in Germania nasce il Neoespressionismo dei «Nuovi Selvaggi» (Georg Baselitz, Anselm Kiefer).",
+              "A New York esplode la Street Art / Graffitismo che entra nelle gallerie con Keith Haring (omini stilizzati e impegno sociale) e Jean-Michel Basquiat (pittura cruda, simboli, critica razziale)."
+            ]
+          },
+          {
+            heading: "Dagli Anni '90 all'Arte Globale Contemporanea",
+            bullets: [
+              "Young British Artists (YBA, anni '90): promossi dal collezionista Charles Saatchi, puntano su installazioni provocatorie su vita, morte e celebrità. Damien Hirst (squalo in formaldeide) e Tracey Emin (My Bed).",
+              "Maurizio Cattelan: ironia dissacrante e scultura iperrealista (La Nona Ora, L.O.V.E. davanti alla Borsa di Milano, Comedian - la banana con il nastro adesivo).",
+              "Estetica Relazionale (Nicolas Bourriaud): l'opera crea situazioni di incontro tra persone (Rirkrit Tiravanija, Félix González-Torres).",
+              "Arte Globale e XXI secolo: superamento della prospettiva euro-americana (Ai Weiwei, Kara Walker, Anish Kapoor, Olafur Eliasson), centralità delle Biennali, videoarte, installazioni immersive e arte digitale."
+            ]
+          }
+        ],
+        remember: [
+          "Anni '80: Transavanguardia (Bonito Oliva) e Graffiti NY (Basquiat, Haring).",
+          "Anni '90: YBA (Damien Hirst, Tracey Emin) e Maurizio Cattelan.",
+          "Estetica Relazionale (Bourriaud).",
+          "XXI sec.: Arte globale (Ai Weiwei, Eliasson), videoarte e installazioni."
+        ],
+        links: [
+          { id: "storia-6", label: "Storia: Globalizzazione e società post-industriale" },
+          { id: "moda-5", label: "Moda: Anni '80 e collaborazioni tra artisti e brand" }
+        ]
+      }
+    ];
+
+    const FLASHCARDS = [
+      // STORIA (18)
+      { id: "fc-s1", subject: "storia", q: "Quali erano i due principi cardine del Congresso di Vienna (1814-1815)?", a: "Principio di legittimità (riportare sui troni i sovrani deposti da Napoleone) e principio di equilibrio (evitare che una potenza prevalga sulle altre)." },
+      { id: "fc-s2", subject: "storia", q: "Cosa succede nel 1848 in Europa e in Italia?", a: "Scoppia la «Primavera dei Popoli» (moti liberali e nazionali). In Italia Carlo Alberto concede lo Statuto Albertino; Marx ed Engels pubblicano il Manifesto del Partito Comunista." },
+      { id: "fc-s3", subject: "storia", q: "Quando e come avviene l'unificazione della Germania?", a: "Nel 1871 (proclamazione del Secondo Reich a Versailles) grazie alla politica «ferro e sangue» del cancelliere prussiano Otto von Bismarck." },
+      { id: "fc-s4", subject: "storia", q: "Cos'è stato deciso alla Conferenza di Berlino (1884-1885)?", a: "Convocata da Bismarck, stabilì le regole per la spartizione coloniale dell'Africa tra le potenze europee (principio dell'occupazione effettiva)." },
+      { id: "fc-s5", subject: "storia", q: "Quale fu il casus belli della Prima Guerra Mondiale e quando entrò l'Italia?", a: "L'attentato di Sarajevo (28 giugno 1914) all'arciduca Francesco Ferdinando. L'Italia entrò il 24 maggio 1915 a fianco dell'Intesa (Patto di Londra)." },
+      { id: "fc-s6", subject: "storia", q: "Perché il 1917 è l'anno di svolta della Grande Guerra?", a: "Per tre eventi chiave: la Rivoluzione Russa (Febbraio e Ottobre bolscevico con uscita della Russia dal conflitto), l'ingresso degli USA e la disfatta italiana di Caporetto." },
+      { id: "fc-s7", subject: "storia", q: "Cosa si intende per «Leggi Fascistissime» (1925-1926)?", a: "L'insieme di leggi che trasformò l'Italia in una dittatura: scioglimento dei partiti d'opposizione, abolizione della libertà di stampa, istituzione del Tribunale Speciale e dell'OVRA." },
+      { id: "fc-s8", subject: "storia", q: "Cos'è stato il New Deal di Franklin D. Roosevelt?", a: "Il piano di riforme economiche e sociali avviato negli USA dal 1933 per uscire dalla Grande Depressione del '29 tramite intervento statale, lavori pubblici e welfare." },
+      { id: "fc-s9", subject: "storia", q: "Qual era l'obiettivo della Conferenza di Wannsee (1942)?", a: "Pianificare e coordinare sul piano burocratico e logistico la «Soluzione Finale», cioè lo sterminio sistematico degli ebrei d'Europa (Shoah)." },
+      { id: "fc-s10", subject: "storia", q: "Cosa accadde in Italia il 25 luglio e l'8 settembre 1943?", a: "25 luglio: il Gran Consiglio sfiducia Mussolini, che viene arrestato. 8 settembre: viene reso noto l'armistizio di Cassibile con gli Alleati; l'Italia si spacca in due e inizia la Resistenza." },
+      { id: "fc-s11", subject: "storia", q: "Cos'era il Piano Marshall (1947)?", a: "Il programma statunitense di aiuti economici (ERP) per ricostruire l'Europa occidentale dopo la Seconda Guerra Mondiale e contenere l'influenza sovietica." },
+      { id: "fc-s12", subject: "storia", q: "Cosa furono la Conferenza di Bandung (1955) e i Paesi non allineati?", a: "L'incontro di 29 Paesi asiatici e africani appena decolonizzati che scelsero di non schierarsi né con gli USA né con l'URSS durante la Guerra Fredda." },
+      { id: "fc-s13", subject: "storia", q: "Quali eventi segnarono il 1968 e il 1969 in Italia?", a: "1968: contestazione studentesca nelle università contro autoritarismo e guerra in Vietnam. 1969: «Autunno Caldo» (lotte operaie -> Statuto dei Lavoratori 1970) e strage di Piazza Fontana." },
+      { id: "fc-s14", subject: "storia", q: "Cos'è la stagflazione degli anni '70?", a: "La combinazione anomala di stagnazione economica (crescita zero/disoccupazione) e alta inflazione, innescata dallo shock petrolifero del 1973." },
+      { id: "fc-s15", subject: "storia", q: "Cosa significano Perestrojka e Glasnost?", a: "Le due parole chiave delle riforme di Michail Gorbaciov (1985): ristrutturazione economica (Perestrojka) e trasparenza politica/libertà di espressione (Glasnost)." },
+      { id: "fc-s16", subject: "storia", q: "Quando cadde il Muro di Berlino e quando si sciolse l'URSS?", a: "Il Muro di Berlino cadde il 9 novembre 1989; l'Unione Sovietica si sciolse ufficialmente nel dicembre 1991." },
+      { id: "fc-s17", subject: "storia", q: "Cosa stabilì il Trattato di Maastricht (1992)?", a: "Istituì formalmente l'Unione Europea (UE) e fissò i parametri economici per la creazione della moneta unica (Euro)." },
+      { id: "fc-s18", subject: "storia", q: "Cos'è stata Tangentopoli (1992)?", a: "Lo scandalo di corruzione politica scoperto dall'inchiesta «Mani Pulite» a Milano, che portò alla scomparsa di DC e PSI e al passaggio alla cosiddetta Seconda Repubblica." },
+
+      // MODA (18)
+      { id: "fc-m1", subject: "moda", q: "Perché Charles Frederick Worth è considerato il padre dell'Haute Couture?", a: "Nel 1858 a Parigi elevò il sarto a creatore autonomo, introdusse la firma sull'abito, le collezioni stagionali e le sfilate su modelle viventi." },
+      { id: "fc-m2", subject: "moda", q: "Quale fu la grande rivoluzione di Paul Poiret intorno al 1906?", a: "Eliminò il corsetto, propose una linea fluida stile Impero e introdusse colori accesi e suggestioni orientaliste ispirate ai Balletti Russi." },
+      { id: "fc-m3", subject: "moda", q: "Cos'è l'abito Delphos di Mariano Fortuny?", a: "Un abito in seta finemente plissettata a mano (1907), ispirato alle statue greche classiche, indossabile senza corsetto." },
+      { id: "fc-m4", subject: "moda", q: "Quali sono le innovazioni simbolo di Coco Chanel negli anni '20?", a: "Uso del jersey e del tweed nella couture, la Petite Robe Noire (1926), Chanel N°5 (1921), bigiotteria visibile e stile pratico da «garçonne»." },
+      { id: "fc-m5", subject: "moda", q: "Per quale tecnica sartoriale è celebre Madeleine Vionnet?", a: "Per il taglio di sbieco (bias cut), che sfrutta l'elasticità diagonale del tessuto per far aderire l'abito al corpo senza costrizioni." },
+      { id: "fc-m6", subject: "moda", q: "Quali opere nacquero dalla collaborazione tra Elsa Schiaparelli e Salvador Dalí?", a: "L'Abito Aragosta (1937), il Cappello Scarpa, l'Abito Scheletro e l'Abito a cassetti; Schiaparelli inventò anche il «Rosa Shocking»." },
+      { id: "fc-m7", subject: "moda", q: "Cos'è il «New Look» lanciato da Christian Dior nel 1947?", a: "La collezione Corolle del 12 febbraio 1947: vita strettissima, spalle morbide e gonne ampie e lunghe, che segnò il ritorno al lusso dopo le restrizioni della guerra." },
+      { id: "fc-m8", subject: "moda", q: "Cosa accadde il 12 febbraio 1951 a Firenze?", a: "Giovan Battista Giorgini organizzò la prima sfilata collettiva di alta moda italiana (poi nella Sala Bianca di Palazzo Pitti), sancendo la nascita internazionale del Made in Italy." },
+      { id: "fc-m9", subject: "moda", q: "Che differenza c'è tra Haute Couture e Prêt-à-Porter?", a: "L'Haute Couture produce capi unici su misura a mano; il Prêt-à-Porter (affermatosi negli anni '60) produce abiti firmati in serie industriale e taglie standard." },
+      { id: "fc-m10", subject: "moda", q: "Chi lanciò la minigonna e in quale contesto culturale?", a: "Mary Quant a Londra (Carnaby Street) a metà degli anni '60, nel cuore della Swinging London." },
+      { id: "fc-m11", subject: "moda", q: "Quali stilisti rappresentano la «Space Age Fashion» anni '60?", a: "André Courrèges, Pierre Cardin e Paco Rabanne (uso di PVC, metallo, linee geometriche e futuribili)." },
+      { id: "fc-m12", subject: "moda", q: "Cosa introdusse Yves Saint Laurent con l'abito Mondrian (1965) e Le Smoking (1966)?", a: "Con il primo tradusse la pittura astratta geometrica in abito-scultura; con Le Smoking sdoganò il completo maschile nel guardaroba femminile serale." },
+      { id: "fc-m13", subject: "moda", q: "Chi furono i protagonisti della moda Punk nel 1976-77?", a: "Vivienne Westwood e Malcolm McLaren con il loro negozio «Sex» a Londra (King's Road): abiti strappati, pelle, catene, spille da balia." },
+      { id: "fc-m14", subject: "moda", q: "In cosa consiste la rivoluzione della giacca di Giorgio Armani?", a: "Nella destrutturazione: elimina imbottiture rigide e fodere interne creando una giacca morbida, fluida e moderna (e diffonde il colore «greige»)." },
+      { id: "fc-m15", subject: "moda", q: "Quale rottura portarono Rei Kawakubo e Yohji Yamamoto a Parigi nel 1981?", a: "Portarono il decostruttivismo giapponese: abiti neri, asimmetrici, oversize e imperfetti (estetica wabi-sabi) in totale contrasto con il glamour occidentale." },
+      { id: "fc-m16", subject: "moda", q: "Quali sono i tratti distintivi di Martin Margiela?", a: "Anonimato assoluto (mai fotografato), decostruzione dei capi, riciclo/upcycling, stivali Tabi e l'etichetta bianca cucita con 4 punti visibili." },
+      { id: "fc-m17", subject: "moda", q: "Cosa si intende per «ugly chic» associato a Miuccia Prada negli anni '90?", a: "L'uso provocatorio di materiali poveri o industriali (come il nylon nero Pocono) e di colori o fantasie considerate «brutte» trasformate in oggetti di culto minimalista." },
+      { id: "fc-m18", subject: "moda", q: "Cosa rappresentano LVMH e Kering nella moda contemporanea?", a: "I due grandi conglomerati francesi del lusso che acquisiscono maison storiche (Louis Vuitton, Dior, Gucci, Saint Laurent, Balenciaga) gestendole con logiche finanziarie globali." },
+
+      // ARTE (18)
+      { id: "fc-a1", subject: "arte", q: "Perché Édouard Manet è considerato il precursore dell'arte moderna?", a: "Con «Colazione sull'erba» e «Olympia» (1863) abbandona il chiaroscuro accademico per campiture piatte e soggetti contemporanei provocatori." },
+      { id: "fc-a2", subject: "arte", q: "Quando e dove nasce ufficialmente l'Impressionismo?", a: "Nel 1874 a Parigi, con la prima mostra collettiva nello studio del fotografo Nadar (tra cui «Impressione, levar del sole» di Claude Monet)." },
+      { id: "fc-a3", subject: "arte", q: "Qual è il contributo fondamentale di Paul Cézanne per il '900?", a: "La ricerca della struttura geometrica eterna sotto le apparenze («trattare la natura attraverso il cilindro, la sfera e il cono»), base diretta del Cubismo." },
+      { id: "fc-a4", subject: "arte", q: "Cosa distingue i Fauves (Matisse) dall'Espressionismo tedesco (Die Brücke)?", a: "Entrambi usano colori antinaturalistici, ma i Fauves esprimono gioia di vivere e armonia cromatica, mentre Die Brücke (Kirchner) esprime angoscia e critica sociale." },
+      { id: "fc-a5", subject: "arte", q: "Qual è l'opera che segna la nascita del Cubismo (1907)?", a: "«Les Demoiselles d'Avignon» di Pablo Picasso, influenzata da Cézanne e dalle maschere africane." },
+      { id: "fc-a6", subject: "arte", q: "Che differenza c'è tra Cubismo analitico e Cubismo sintetico?", a: "L'analitico (1909-12) scompone l'oggetto in mille sfaccettature quasi monocrome; il sintetico (dal 1912) ricompone forme semplificate usando colori vivi e collage." },
+      { id: "fc-a7", subject: "arte", q: "Chi pubblicò il Manifesto del Futurismo e qual è la scultura simbolo di Boccioni?", a: "Filippo Tommaso Marinetti il 20 febbraio 1909 su Le Figaro. La scultura simbolo di Umberto Boccioni è «Forme uniche della continuità nello spazio» (1913)." },
+      { id: "fc-a8", subject: "arte", q: "Cos'è un «ready-made» di Marcel Duchamp?", a: "Un oggetto d'uso comune (es. «Fontana», orinatoio del 1917) decontestualizzato ed elevato a opera d'arte per pura scelta concettuale dell'artista." },
+      { id: "fc-a9", subject: "arte", q: "Quali sono i due filoni del Surrealismo (Manifesto 1924 di Breton)?", a: "Un filone figurativo-onirico (Dalí, Magritte) con immagini precise ma assurde, e un filone astratto-biomorfo basato sull'automatismo (Miró, Ernst)." },
+      { id: "fc-a10", subject: "arte", q: "Cosa caratterizza il Neoplasticismo (De Stijl) di Piet Mondrian?", a: "L'uso esclusivo di linee ortogonali (orizzontali e verticali), colori primari (rosso, giallo, blu) e non-colori (bianco, nero, grigio) per un equilibrio universale." },
+      { id: "fc-a11", subject: "arte", q: "Cos'è l'Action Painting di Jackson Pollock?", a: "Una corrente dell'Espressionismo Astratto USA in cui la tela stesa a terra diventa un'arena d'azione tramite la tecnica del «dripping» (sgocciolamento) e composizione «all-over»." },
+      { id: "fc-a12", subject: "arte", q: "Cosa vuole esprimere Lucio Fontana con i «Tagli» (Attese)?", a: "Fondatore dello Spazialismo, taglia la tela per superare la pittura bidimensionale e aprire il quadro verso lo spazio reale e la dimensione cosmica." },
+      { id: "fc-a13", subject: "arte", q: "Quali materiali utilizza Alberto Burri nei suoi celebri cicli?", a: "Materiali poveri e lacerati: sacchi di iuta (Sacchi), legni, lamiere di ferro, plastiche bruciate (Combustioni) e cemento (Grande Cretto di Gibellina)." },
+      { id: "fc-a14", subject: "arte", q: "Qual è la tecnica simbolo della Pop Art di Andy Warhol?", a: "La serigrafia fotografica ripetuta in serie (come nella sua Factory), applicata a merci e icone mediatiche (Campbell's Soup, Marilyn)." },
+      { id: "fc-a15", subject: "arte", q: "Chi coniò il termine «Arte Povera» (1967) e quali sono i suoi principi?", a: "Il critico Germano Celant. Esalta materiali umili, naturali e industriali (terra, stracci, neon), il processo e l'energia contro il consumismo artistico." },
+      { id: "fc-a16", subject: "arte", q: "Cosa dimostra l'opera «One and Three Chairs» (1965) di Joseph Kosuth?", a: "È un manifesto dell'Arte Concettuale: accosta una sedia reale, una sua foto e la definizione da dizionario, mostrando che l'arte risiede nell'idea e nel linguaggio." },
+      { id: "fc-a17", subject: "arte", q: "Cos'è la Transavanguardia italiana (1979-80)?", a: "Movimento teorizzato da Achille Bonito Oliva (Chia, Clemente, Cucchi, De Maria, Paladino) che segna il ritorno alla pittura figurativa, al colore e alla citazione dopo il concettualismo." },
+      { id: "fc-a18", subject: "arte", q: "Chi sono gli Young British Artists (YBA) degli anni '90?", a: "Un gruppo di artisti britannici (Damien Hirst, Tracey Emin) sostenuti da Charles Saatchi, celebri per opere provocatorie su morte, corpo e società mediatica." }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      // STORIA
+      {
+        subject: "storia",
+        q: "Quale principio del Congresso di Vienna mirava a impedire che una singola potenza dominasse l'Europa?",
+        options: ["Principio di autodeterminazione", "Principio di equilibrio", "Principio di nazionalità", "Dottrina Truman"],
+        correct: 1,
+        explanation: "Il Congresso di Vienna (1815) si basava sul principio di legittimità (ritorno dei sovrani) e sul principio di equilibrio tra le grandi potenze."
+      },
+      {
+        subject: "storia",
+        q: "In che anno furono promulgate le Leggi Fascistissime in Italia?",
+        options: ["1922", "1925–1926", "1929", "1938"],
+        correct: 1,
+        explanation: "Dopo la crisi Matteotti (1924), tra il 1925 e il 1926 Mussolini emanò le Leggi Fascistissime che trasformarono lo Stato in dittatura."
+      },
+      {
+        subject: "storia",
+        q: "Quale evento segnò l'ingresso degli Stati Uniti nella Seconda Guerra Mondiale (dicembre 1941)?",
+        options: ["L'Operazione Barbarossa", "Lo sbarco in Normandia", "L'attacco giapponese a Pearl Harbor", "La caduta della Francia"],
+        correct: 2,
+        explanation: "Il 7 dicembre 1941 il Giappone attaccò la base navale USA di Pearl Harbor alle Hawaii."
+      },
+      {
+        subject: "storia",
+        q: "Quale trattato del 1992 ha istituito formalmente l'Unione Europea?",
+        options: ["Trattato di Roma", "Trattato di Schengen", "Trattato di Maastricht", "Trattato di Lisbona"],
+        correct: 2,
+        explanation: "Il Trattato di Maastricht (1992) trasformò la CEE in Unione Europea e pose le basi per l'Euro."
+      },
+      {
+        subject: "storia",
+        q: "Cosa avvenne in Italia il 2 giugno 1946?",
+        options: ["L'entrata in vigore della Costituzione", "Il referendum Repubblica/Monarchia e l'elezione dell'Assemblea Costituente", "La firma dei Patti Lateranensi", "La Liberazione dal nazifascismo"],
+        correct: 1,
+        explanation: "Il 2 giugno 1946 gli italiani (e per la prima volta le donne a livello nazionale) votarono per la Repubblica e per la Costituente."
+      },
+      {
+        subject: "storia",
+        q: "La crisi petrolifera del 1973 fu innescata da:",
+        options: ["La guerra del Vietnam", "La guerra dello Yom Kippur e l'embargo OPEC", "La caduta del Muro di Berlino", "La crisi dei missili di Cuba"],
+        correct: 1,
+        explanation: "In seguito alla guerra dello Yom Kippur (ottobre 1973), i paesi arabi dell'OPEC alzarono drasticamente il prezzo del petrolio."
+      },
+      {
+        subject: "storia",
+        q: "Chi lanciò le politiche di Perestrojka e Glasnost in URSS nel 1985?",
+        options: ["Nikita Chruščëv", "Leonid Brežnev", "Michail Gorbaciov", "Boris El'cin"],
+        correct: 2,
+        explanation: "Michail Gorbaciov cercò di riformare il sistema sovietico tramite ristrutturazione economica (Perestrojka) e trasparenza (Glasnost)."
+      },
+      {
+        subject: "storia",
+        q: "Quale evento del 1917 vide l'uscita della Russia dalla Prima Guerra Mondiale?",
+        options: ["La Conferenza di Yalta", "La Rivoluzione d'Ottobre e poi la pace di Brest-Litovsk", "Il Patto Molotov-Ribbentrop", "I 14 punti di Wilson"],
+        correct: 1,
+        explanation: "Dopo la Rivoluzione d'Ottobre guidata da Lenin, i bolscevichi firmarono la pace separata di Brest-Litovsk (marzo 1918)."
+      },
+
+      // MODA
+      {
+        subject: "moda",
+        q: "Chi aprì nel 1858 la prima maison di Haute Couture a Parigi in Rue de la Paix?",
+        options: ["Paul Poiret", "Charles Frederick Worth", "Jacques Doucet", "Coco Chanel"],
+        correct: 1,
+        explanation: "L'inglese Charles Frederick Worth fondò la sua maison nel 1858, inventando il concetto moderno di stilista, firma e collezioni stagionali."
+      },
+      {
+        subject: "moda",
+        q: "Quale stilista è famosa per il «taglio di sbieco» (bias cut) negli anni '20 e '30?",
+        options: ["Elsa Schiaparelli", "Madeleine Vionnet", "Jeanne Lanvin", "Claire McCardell"],
+        correct: 1,
+        explanation: "Madeleine Vionnet rivoluzionò la costruzione dell'abito tagliando il tessuto in diagonale rispetto alla trama."
+      },
+      {
+        subject: "moda",
+        q: "L'abito «Corolle» del 1947, ribattezzato New Look, fu creato da:",
+        options: ["Cristóbal Balenciaga", "Hubert de Givenchy", "Christian Dior", "Pierre Balmain"],
+        correct: 2,
+        explanation: "Il 12 febbraio 1947 Christian Dior presentò la linea Corolle, subito definita «New Look» da Carmel Snow."
+      },
+      {
+        subject: "moda",
+        q: "Quale evento del 1951 sancì la nascita internazionale della Moda Italiana?",
+        options: ["La prima sfilata di Valentino a Roma", "La sfilata organizzata da Giovan Battista Giorgini a Firenze", "L'apertura della Settimana della Moda di Milano", "La fondazione di Gucci a Firenze"],
+        correct: 1,
+        explanation: "Il 12 febbraio 1951 G.B. Giorgini riunì i compratori americani a Firenze (poi nella Sala Bianca di Palazzo Pitti), lanciando la moda italiana nel mondo."
+      },
+      {
+        subject: "moda",
+        q: "Chi creò «Le Smoking» (il completo da sera maschile per donna) nel 1966?",
+        options: ["Giorgio Armani", "Yves Saint Laurent", "Coco Chanel", "André Courrèges"],
+        correct: 1,
+        explanation: "Yves Saint Laurent presentò Le Smoking nel 1966, diventando simbolo di emancipazione e androginia."
+      },
+      {
+        subject: "moda",
+        q: "A quale stilista si deve l'arrivo del decostruttivismo giapponese a Parigi nel 1981?",
+        options: ["Kenzo Takada", "Rei Kawakubo (Comme des Garçons)", "Martin Margiela", "Hanae Mori"],
+        correct: 1,
+        explanation: "Rei Kawakubo (insieme a Yohji Yamamoto) sconvolse Parigi nel 1981 con abiti neri, asimmetrici e destrutturati."
+      },
+      {
+        subject: "moda",
+        q: "Quale materiale industriale fu trasformato in oggetto di lusso da Miuccia Prada negli anni '90?",
+        options: ["Il PVC trasparente", "Il nylon nero (Pocono)", "Il neoprene", "La fibra di carbonio"],
+        correct: 1,
+        explanation: "Miuccia Prada rese iconico lo zaino e i capi in nylon industriale nero, inaugurando il minimalismo «ugly chic»."
+      },
+      {
+        subject: "moda",
+        q: "Con quale artista collaborò Elsa Schiaparelli per l'Abito Aragosta?",
+        options: ["Pablo Picasso", "René Magritte", "Salvador Dalí", "Man Ray"],
+        correct: 2,
+        explanation: "Salvador Dalí disegnò l'aragosta stampata sull'abito da sera in organza bianca di Schiaparelli (1937)."
+      },
+
+      // ARTE
+      {
+        subject: "arte",
+        q: "In quale anno e luogo si tenne la prima mostra degli Impressionisti?",
+        options: ["1863 al Salon des Refusés", "1874 nello studio del fotografo Nadar", "1886 al Salon d'Automne", "1905 al Grand Palais"],
+        correct: 1,
+        explanation: "Nell'aprile 1874 i pittori della «Società anonima» esposero nello studio di Nadar a Parigi."
+      },
+      {
+        subject: "arte",
+        q: "Quale opera di Pablo Picasso del 1907 è considerata l'atto di nascita del Cubismo?",
+        options: ["Guernica", "Les Demoiselles d'Avignon", "I tre musici", "Natura morta con sedia impagliata"],
+        correct: 1,
+        explanation: "Dipinta nel 1907, Les Demoiselles d'Avignon rompe definitivamente con la prospettiva rinascimentale."
+      },
+      {
+        subject: "arte",
+        q: "Chi è l'autore del ready-made «Fontana» (1917)?",
+        options: ["Tristan Tzara", "Man Ray", "Marcel Duchamp", "Francis Picabia"],
+        correct: 2,
+        explanation: "Marcel Duchamp inviò un orinatoio in porcellana firmato «R. Mutt» alla mostra della Society of Independent Artists a New York."
+      },
+      {
+        subject: "arte",
+        q: "Quale movimento fu fondato da André Breton con il Manifesto del 1924?",
+        options: ["Dadaismo", "Futurismo", "Surrealismo", "Suprematismo"],
+        correct: 2,
+        explanation: "Nel 1924 André Breton pubblicò il primo Manifesto del Surrealismo, incentrato su inconscio, sogno e automatismo."
+      },
+      {
+        subject: "arte",
+        q: "La tecnica del «dripping» è tipica di:",
+        options: ["Mark Rothko", "Jackson Pollock", "Andy Warhol", "Lucio Fontana"],
+        correct: 1,
+        explanation: "Jackson Pollock faceva sgocciolare la vernice direttamente su grandi tele stese a terra (Action Painting)."
+      },
+      {
+        subject: "arte",
+        q: "Quale critico coniò il termine «Arte Povera» nel 1967?",
+        options: ["Achille Bonito Oliva", "Germano Celant", "Clement Greenberg", "Pierre Restany"],
+        correct: 1,
+        explanation: "Germano Celant teorizzò l'Arte Povera nel 1967, riunendo artisti come Pistoletto, Merz, Kounellis, Boetti e Penone."
+      },
+      {
+        subject: "arte",
+        q: "L'opera «One and Three Chairs» (1965) di Joseph Kosuth appartiene a:",
+        options: ["Pop Art", "Minimalismo", "Arte Concettuale", "Transavanguardia"],
+        correct: 2,
+        explanation: "È un'opera cardine dell'Arte Concettuale, in cui la riflessione linguistica e l'idea prevalgono sull'oggetto estetico."
+      },
+      {
+        subject: "arte",
+        q: "Quale movimento degli anni '80 riportò in auge la pittura figurativa in Italia?",
+        options: ["Spazialismo", "Transavanguardia", "Arte Povera", "Macchiaioli"],
+        correct: 1,
+        explanation: "La Transavanguardia, teorizzata da Achille Bonito Oliva (Chia, Clemente, Cucchi, De Maria, Paladino), segnò il ritorno alla pittura e al colore."
+      }
+    ];
+
+    const TIMELINE_EVENTS = [
+      { year: "1815", subject: "storia", title: "Congresso di Vienna", desc: "Restaurazione e principio di equilibrio in Europa." },
+      { year: "1848", subject: "storia", title: "Primavera dei Popoli & Manifesto Comunista", desc: "Rivoluzioni in tutta Europa; Statuto Albertino in Italia." },
+      { year: "1849", subject: "arte", title: "Courbet e il Realismo", desc: "«Gli spaccapietre» e «Funerale a Ornans»: la realtà quotidiana diventa protagonista." },
+      { year: "1858", subject: "moda", title: "Worth apre a Parigi", desc: "Nasce l'Haute Couture, la firma dello stilista e le collezioni stagionali." },
+      { year: "1861", subject: "storia", title: "Unità d'Italia", desc: "Proclamazione del Regno d'Italia (17 marzo)." },
+      { year: "1863", subject: "arte", title: "Manet al Salon des Refusés", desc: "«Colazione sull'erba» apre la strada alla pittura moderna." },
+      { year: "1871", subject: "storia", title: "Unificazione Tedesca", desc: "Bismarck proclama il Secondo Reich dopo la vittoria sulla Francia." },
+      { year: "1874", subject: "arte", title: "Prima mostra Impressionista", desc: "Monet, Renoir, Degas espongono nello studio di Nadar a Parigi." },
+      { year: "1905", subject: "arte", title: "Fauves e Die Brücke", desc: "Esplode l'Espressionismo tra Francia (Matisse) e Germania (Kirchner)." },
+      { year: "1906", subject: "moda", title: "Paul Poiret abolisce il corsetto", desc: "Silhouette fluida stile Impero e colori accesi ispirati ai Balletti Russi." },
+      { year: "1907", subject: "arte", title: "Les Demoiselles d'Avignon", desc: "Picasso inaugura il Cubismo." },
+      { year: "1909", subject: "arte", title: "Manifesto del Futurismo", desc: "F.T. Marinetti pubblica il manifesto su Le Figaro." },
+      { year: "1914–18", subject: "storia", title: "Prima Guerra Mondiale", desc: "Guerra totale di trincea; 1917 Rivoluzione Russa e ingresso USA." },
+      { year: "1916–17", subject: "arte", title: "Dadaismo e Fontana di Duchamp", desc: "Cabaret Voltaire a Zurigo (1916) e nascita del ready-made (1917)." },
+      { year: "1922", subject: "storia", title: "Marcia su Roma", desc: "Mussolini prende il potere in Italia; dal 1925-26 regime totalitario." },
+      { year: "1924", subject: "arte", title: "Manifesto del Surrealismo", desc: "André Breton teorizza l'arte dell'inconscio e del sogno." },
+      { year: "1926", subject: "moda", title: "Petite Robe Noire di Chanel", desc: "Il tubino nero diventa l'emblema della donna moderna «garçonne»." },
+      { year: "1929", subject: "storia", title: "Crollo di Wall Street", desc: "Grande Depressione globale; nel 1933 Hitler cancelliere e New Deal USA." },
+      { year: "1937", subject: "moda", title: "Schiaparelli & Dalí: Abito Aragosta", desc: "Il Surrealismo entra direttamente nell'Alta Moda parigina." },
+      { year: "1939–45", subject: "storia", title: "Seconda Guerra Mondiale e Shoah", desc: "Conflitto globale, Resistenza, bombe atomiche, nascita ONU." },
+      { year: "1947", subject: "moda", title: "New Look di Christian Dior", desc: "Collezione Corolle: vita stretta e gonne ampie contro l'austerità bellica." },
+      { year: "1947–49", subject: "storia", title: "Inizio della Guerra Fredda", desc: "Piano Marshall, NATO, divisione del mondo in due blocchi." },
+      { year: "1947–50", subject: "arte", title: "Dripping di Pollock & Tagli di Fontana", desc: "New York capitale dell'arte con l'Espressionismo Astratto; Spazialismo in Italia." },
+      { year: "1951", subject: "moda", title: "Sfilata di Giorgini a Firenze", desc: "Nasce ufficialmente la Moda Italiana davanti ai buyer americani." },
+      { year: "1962–65", subject: "arte", title: "Pop Art (Andy Warhol)", desc: "La Factory, le serigrafie di Marilyn e delle zuppe Campbell." },
+      { year: "1965–66", subject: "moda", title: "Minigonna & Le Smoking", desc: "Mary Quant a Londra; Yves Saint Laurent con l'abito Mondrian (1965) e Le Smoking (1966)." },
+      { year: "1967", subject: "arte", title: "Arte Povera (Germano Celant)", desc: "Pistoletto, Merz, Kounellis, Boetti esaltano materiali umili e processo." },
+      { year: "1968–69", subject: "storia", title: "Il Sessantotto e l'Autunno Caldo", desc: "Contestazione giovanile globale e grandi lotte operaie." },
+      { year: "1973", subject: "storia", title: "Shock Petrolifero", desc: "Fine del boom economico postbellico e inizio della stagflazione." },
+      { year: "1976–77", subject: "moda", title: "Esplosione del Punk", desc: "Vivienne Westwood e Malcolm McLaren a Londra." },
+      { year: "1980", subject: "arte", title: "Transavanguardia e Street Art", desc: "Ritorno alla pittura (Chia, Clemente, Cucchi; Basquiat e Haring a NY)." },
+      { year: "1980–82", subject: "moda", title: "Armani, Versace e Giapponesi a Parigi", desc: "Milano capitale del prêt-à-porter; Kawakubo e Yamamoto rivoluzionano Parigi." },
+      { year: "1989–91", subject: "storia", title: "Caduta del Muro e fine URSS", desc: "Termina la Guerra Fredda; nel 1992 Maastricht e Tangentopoli." },
+      { year: "1990s", subject: "moda", title: "Minimalismo e Margiela", desc: "Prada (nylon), Jil Sander e il decostruttivismo anonimo di Margiela." },
+      { year: "1990s", subject: "arte", title: "YBA e Cattelan", desc: "Damien Hirst, Estetica Relazionale e ironia di Maurizio Cattelan." }
+    ];
+
+    const GLOSSARY = [
+      { term: "Haute Couture", subject: "moda", def: "Alta sartoria parigina regolata dalla Chambre Syndicale: capi unici, cuciti a mano su misura con altissimi standard artigianali." },
+      { term: "Prêt-à-Porter", subject: "moda", def: "Moda «pronta da indossare» prodotta industrialmente in taglie standard ma disegnata da stilisti, affermata dagli anni '60." },
+      { term: "Bias Cut (Taglio di sbieco)", subject: "moda", def: "Tecnica perfezionata da Madeleine Vionnet che taglia il tessuto a 45° rispetto a trama e ordito per farlo drappeggiare naturalmente sul corpo." },
+      { term: "Power Dressing", subject: "moda", def: "Stile anni '80 (spalline imbottite, tailleur rigorosi) adottato dalle donne in carriera per affermare autorevolezza professionale." },
+      { term: "Ugly Chic", subject: "moda", def: "Estetica lanciata da Miuccia Prada negli anni '90 che sovverte i canoni del bello tradizionale usando materiali tecnici e accostamenti spiazzanti." },
+      { term: "Wabi-Sabi", subject: "moda", def: "Concetto estetico giapponese che valorizza l'imperfezione, l'asimmetria e l'usura del tempo (alla base di Comme des Garçons e Yohji Yamamoto)." },
+      { term: "Ready-made", subject: "arte", def: "Oggetto quotidiano scelto e firmato dall'artista (Duchamp) che diventa opera d'arte non per abilità manuale ma per scelta concettuale." },
+      { term: "Dripping", subject: "arte", def: "Tecnica pittorica di Jackson Pollock consistente nel far gocciolare il colore direttamente sulla tela stesa orizzontalmente a terra." },
+      { term: "En plein air", subject: "arte", def: "Pittura all'aria aperta, resa possibile dai colori in tubetto nell'800 e fondamentale per gli Impressionisti per studiare la luce naturale." },
+      { term: "Spazialismo", subject: "arte", def: "Movimento fondato da Lucio Fontana nel 1947 per superare la bidimensionalità del quadro attraverso buchi, tagli e luce nello spazio." },
+      { term: "Arte Povera", subject: "arte", def: "Movimento italiano (1967, Germano Celant) che usa materiali naturali e poveri (stracci, legno, terra) per contrapporsi alla società dei consumi." },
+      { term: "Transavanguardia", subject: "arte", def: "Corrente teorizzata da Achille Bonito Oliva (1979) che segna il ritorno alla pittura, alla manualità e alla citazione storica." },
+      { term: "Stagflazione", subject: "storia", def: "Situazione economica anomala degli anni '70 caratterizzata dalla compresenza di stagnazione produttiva (disoccupazione) e alta inflazione." },
+      { term: "Guerra Fredda", subject: "storia", def: "Contrapposizione politica, ideologica e militare tra USA (blocco occidentale) e URSS (blocco orientale) dal 1947 al 1991, senza scontro diretto tra le due superpotenze." },
+      { term: "Perestrojka & Glasnost", subject: "storia", def: "Riforme introdotte da Gorbaciov (1985): ristrutturazione economica (Perestrojka) e trasparenza politica (Glasnost)." },
+      { term: "Shoah", subject: "storia", def: "Termine ebraico («catastrofe») che indica lo sterminio sistematico di circa 6 milioni di ebrei europei da parte del regime nazista." },
+      { term: "Statuto Albertino", subject: "storia", def: "Costituzione concessa da Carlo Alberto di Savoia nel 1848, rimasta in vigore nel Regno d'Italia fino all'entrata in vigore della Costituzione repubblicana (1948)." },
+      { term: "Neoliberismo", subject: "storia", def: "Dottrina economica affermata negli anni '80 (Thatcher, Reagan) basata su libero mercato, privatizzazioni, deregolamentazione e riduzione dello Stato sociale." }
+    ];
+
+    // =========================================================================
+    // STATO E PERSISTENZA (localStorage)
+    // =========================================================================
+    const STORAGE_KEY = "studio_esami_gennaio_v1";
+
+    const defaultState = {
+      view: "dashboard",
+      subjectFilter: "all",
+      activeChapterId: "storia-1",
+      studiedChapters: {},       // { chapterId: true }
+      personalNotes: {},         // { chapterId: "text" }
+      flashcardStatus: {},       // { fcId: "known" | "review" }
+      flashcardFilter: "all",    // "all" | "review" | "known"
+      flashcardIndex: 0,
+      flashcardOrder: FLASHCARDS.map(f => f.id),
+      quizStats: { totalAnswered: 0, totalCorrect: 0 },
+      examDates: {
+        storia: "2027-01-15",
+        moda: "2027-01-22",
+        arte: "2027-01-28"
+      },
+      searchQuery: ""
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(defaultState),
+          ...parsed,
+          examDates: { ...defaultState.examDates, ...(parsed.examDates || {}) },
+          quizStats: { ...defaultState.quizStats, ...(parsed.quizStats || {}) }
+        };
+      } catch {
+        return structuredClone(defaultState);
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn("Impossibile salvare in localStorage", e);
+      }
+    }
+
+    // Stato effimero UI (non salvato)
+    let isCardFlipped = false;
+    let quizSession = null; // { questions, currentIndex, selected, score, finished, wrongList }
+
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    function subjectPill(subjId) {
+      const s = SUBJECTS[subjId];
+      return `<span class="pill pill-${subjId}">${s.short}</span>`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function daysUntil(dateStr) {
+      if (!dateStr) return null;
+      const target = new Date(dateStr + "T00:00:00");
+      const now = new Date();
+      now.setHours(0, 0, 0, 0);
+      return Math.ceil((target - now) / (1000 * 60 * 60 * 24));
+    }
+
+    function getSubjectProgress(subjId) {
+      const chs = CHAPTERS.filter(c => c.subject === subjId);
+      const chDone = chs.filter(c => state.studiedChapters[c.id]).length;
+      const fcs = FLASHCARDS.filter(f => f.subject === subjId);
+      const fcDone = fcs.filter(f => state.flashcardStatus[f.id] === "known").length;
+      const total = chs.length + fcs.length;
+      const done = chDone + fcDone;
+      return {
+        chDone, chTotal: chs.length,
+        fcDone, fcTotal: fcs.length,
+        pct: total ? Math.round((done / total) * 100) : 0
+      };
+    }
+
+    // =========================================================================
+    // NAVIGAZIONE
+    // =========================================================================
+    function setView(viewName, extra = {}) {
+      state.view = viewName;
+      if (extra.subjectFilter !== undefined) state.subjectFilter = extra.subjectFilter;
+      if (extra.activeChapterId !== undefined) state.activeChapterId = extra.activeChapterId;
+      saveState();
+      updateNavButtons();
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateNavButtons() {
+      document.querySelectorAll("[data-view]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.view === state.view);
+      });
+    }
+
+    document.querySelectorAll("[data-view]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.searchQuery = "";
+        document.getElementById("global-search").value = "";
+        setView(btn.dataset.view);
+      });
+    });
+
+    // =========================================================================
+    // RICERCA GLOBALE
+    // =========================================================================
+    const searchInput = document.getElementById("global-search");
+    searchInput.addEventListener("input", (e) => {
+      state.searchQuery = e.target.value.trim();
+      render();
+    });
+
+    function renderSearchResults(q) {
+      const ql = q.toLowerCase();
+      const chMatches = CHAPTERS.filter(c =>
+        c.title.toLowerCase().includes(ql) ||
+        c.era.toLowerCase().includes(ql) ||
+        c.sections.some(s =>
+          s.heading.toLowerCase().includes(ql) ||
+          (s.paragraphs || []).some(p => p.toLowerCase().includes(ql)) ||
+          (s.bullets || []).some(b => b.toLowerCase().includes(ql))
+        )
+      );
+      const fcMatches = FLASHCARDS.filter(f =>
+        f.q.toLowerCase().includes(ql) || f.a.toLowerCase().includes(ql)
+      );
+      const glMatches = GLOSSARY.filter(g =>
+        g.term.toLowerCase().includes(ql) || g.def.toLowerCase().includes(ql)
+      );
+
+      return `
+        <div class="page-header">
+          <h2>Risultati per "${escapeHtml(q)}"</h2>
+          <p>${chMatches.length} capitoli · ${fcMatches.length} flashcard · ${glMatches.length} voci di glossario</p>
+        </div>
+
+        ${chMatches.length ? `
+          <h3 style="margin-bottom:10px;font-size:16px;">📖 Appunti</h3>
+          <div class="grid-2" style="margin-bottom:24px;">
+            ${chMatches.map(c => `
+              <div class="card" style="cursor:pointer;" onclick="openChapter('${c.id}')">
+                <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+                  ${subjectPill(c.subject)}
+                  <span style="font-size:12px;color:var(--text-muted);">${c.era}</span>
+                </div>
+                <h4 style="font-size:16px;margin-bottom:4px;">${c.title}</h4>
+                <p style="font-size:13px;color:var(--text-muted);">Clicca per aprire il capitolo completo →</p>
+              </div>
+            `).join("")}
+          </div>
+        ` : ""}
+
+        ${glMatches.length ? `
+          <h3 style="margin-bottom:10px;font-size:16px;">🔤 Glossario</h3>
+          <div class="glossary-grid" style="margin-bottom:24px;">
+            ${glMatches.map(g => `
+              <div class="glossary-card">
+                ${subjectPill(g.subject)}
+                <h4>${g.term}</h4>
+                <p>${g.def}</p>
+              </div>
+            `).join("")}
+          </div>
+        ` : ""}
+
+        ${fcMatches.length ? `
+          <h3 style="margin-bottom:10px;font-size:16px;">🗂️ Flashcard</h3>
+          <div class="grid-2">
+            ${fcMatches.map(f => `
+              <div class="card">
+                <div style="margin-bottom:6px;">${subjectPill(f.subject)}</div>
+                <p style="font-weight:600;margin-bottom:6px;">${f.q}</p>
+                <p style="font-size:13.5px;color:var(--text-muted);">${f.a}</p>
+              </div>
+            `).join("")}
+          </div>
+        ` : ""}
+
+        ${!chMatches.length && !fcMatches.length && !glMatches.length ? `
+          <div class="card"><p>Nessun risultato trovato. Prova con un altro termine (es. <em>Dior</em>, <em>1968</em>, <em>Duchamp</em>, <em>Fontana</em>, <em>Marshall</em>).</p></div>
+        ` : ""}
+      `;
+    }
+
+    window.openChapter = function(chapterId) {
+      const ch = CHAPTERS.find(c => c.id === chapterId);
+      if (!ch) return;
+      state.searchQuery = "";
+      searchInput.value = "";
+      state.subjectFilter = ch.subject;
+      setView("notes", { activeChapterId: chapterId });
+    };
+
+    // =========================================================================
+    // VISTA 1: DASHBOARD
+    // =========================================================================
+    function renderDashboard() {
+      const reviewCount = FLASHCARDS.filter(f => state.flashcardStatus[f.id] === "review").length;
+      const knownCount = FLASHCARDS.filter(f => state.flashcardStatus[f.id] === "known").length;
+      const studiedTotal = Object.values(state.studiedChapters).filter(Boolean).length;
+      const accuracy = state.quizStats.totalAnswered
+        ? Math.round((state.quizStats.totalCorrect / state.quizStats.totalAnswered) * 100)
+        : 0;
+
+      const subjectCards = Object.values(SUBJECTS).map(s => {
+        const prog = getSubjectProgress(s.id);
+        const days = daysUntil(state.examDates[s.id]);
+        const daysLabel = days === null ? "Imposta data" : days > 0 ? `Mancano ${days} giorni` : days === 0 ? "Oggi!" : "Passato";
+        return `
+          <div class="card subject-card ${s.id}">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <h3 style="font-family:var(--font-serif);font-size:19px;">${s.name}</h3>
+              <span style="font-weight:700;font-size:15px;color:${s.color};">${prog.pct}%</span>
+            </div>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" style="width:${prog.pct}%;background:${s.color};"></div>
+            </div>
+            <div style="font-size:13px;color:var(--text-muted);display:flex;justify-content:space-between;">
+              <span>📖 Capitoli: <strong>${prog.chDone}/${prog.chTotal}</strong></span>
+              <span>🗂️ Card: <strong>${prog.fcDone}/${prog.fcTotal}</strong></span>
+            </div>
+            <div class="countdown-row">
+              <span>📅 <strong>${daysLabel}</strong></span>
+              <input type="date" value="${state.examDates[s.id] || ""}" onchange="updateExamDate('${s.id}', this.value)" />
+            </div>
+            <div style="display:flex;gap:8px;margin-top:4px;">
+              <button class="btn btn-sm" style="flex:1;" onclick="goSubjectNotes('${s.id}')">Studia Appunti</button>
+              <button class="btn btn-sm" style="flex:1;" onclick="goSubjectCards('${s.id}')">Flashcard</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <div class="page-header">
+          <h2>Panoramica di Studio</h2>
+          <p>Tutto quello che ti serve per preparare i tre esami di gennaio, in un unico posto.</p>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:22px;">
+          ${subjectCards}
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="font-family:var(--font-serif);font-size:19px;margin-bottom:12px;">⚡ Azioni Rapide</h3>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <button class="btn btn-primary" onclick="startMixedQuiz()">
+                🎯 Simulazione Esame Mista (15 domande su tutte e 3 le materie)
+              </button>
+              <button class="btn" onclick="startReviewCards()">
+                🔁 Ripassa Flashcard difficili (${reviewCount} da rivedere)
+              </button>
+              <button class="btn" onclick="setView('timeline')">
+                ⏳ Apri Linea del Tempo Comparata (Storia + Moda + Arte)
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="font-family:var(--font-serif);font-size:19px;margin-bottom:12px;">📊 Statistiche Generali</h3>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <div style="background:var(--surface-alt);padding:12px;border-radius:var(--radius-sm);">
+                <div style="font-size:12px;color:var(--text-muted);">Capitoli studiati</div>
+                <div style="font-size:22px;font-weight:700;">${studiedTotal} / ${CHAPTERS.length}</div>
+              </div>
+              <div style="background:var(--surface-alt);padding:12px;border-radius:var(--radius-sm);">
+                <div style="font-size:12px;color:var(--text-muted);">Flashcard imparate</div>
+                <div style="font-size:22px;font-weight:700;">${knownCount} / ${FLASHCARDS.length}</div>
+              </div>
+              <div style="background:var(--surface-alt);padding:12px;border-radius:var(--radius-sm);">
+                <div style="font-size:12px;color:var(--text-muted);">Risposte quiz</div>
+                <div style="font-size:22px;font-weight:700;">${state.quizStats.totalAnswered}</div>
+              </div>
+              <div style="background:var(--surface-alt);padding:12px;border-radius:var(--radius-sm);">
+                <div style="font-size:12px;color:var(--text-muted);">Precisione quiz</div>
+                <div style="font-size:22px;font-weight:700;">${accuracy}%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    window.updateExamDate = function(subjId, val) {
+      state.examDates[subjId] = val;
+      saveState();
+      render();
+    };
+    window.goSubjectNotes = function(subjId) {
+      const first = CHAPTERS.find(c => c.subject === subjId);
+      setView("notes", { subjectFilter: subjId, activeChapterId: first ? first.id : state.activeChapterId });
+    };
+    window.goSubjectCards = function(subjId) {
+      state.flashcardFilter = "all";
+      state.flashcardIndex = 0;
+      setView("flashcards", { subjectFilter: subjId });
+    };
+    window.startReviewCards = function() {
+      state.flashcardFilter = "review";
+      state.flashcardIndex = 0;
+      setView("flashcards", { subjectFilter: "all" });
+    };
+    window.startMixedQuiz = function() {
+      setView("quiz");
+      initQuiz("all", 15);
+    };
+
+    // =========================================================================
+    // VISTA 2: APPUNTI COMPLETI
+    // =========================================================================
+    function renderNotes() {
+      const filter = state.subjectFilter;
+      const filteredChapters = filter === "all"
+        ? CHAPTERS
+        : CHAPTERS.filter(c => c.subject === filter);
+
+      let active = CHAPTERS.find(c => c.id === state.activeChapterId);
+      if (!active || (filter !== "all" && active.subject !== filter)) {
+        active = filteredChapters[0];
+        state.activeChapterId = active.id;
+      }
+
+      const isStudied = !!state.studiedChapters[active.id];
+      const userNote = state.personalNotes[active.id] || "";
+
+      return `
+        <div class="page-header">
+          <h2>Appunti Completi</h2>
+          <p>Sintesi strutturate per studiare tutto il programma, con collegamenti tra le tre materie.</p>
+        </div>
+
+        <div class="filter-bar">
+          <button class="tab-btn ${filter === 'all' ? 'active' : ''}" onclick="setNotesFilter('all')">Tutte le materie</button>
+          <button class="tab-btn ${filter === 'storia' ? 'active' : ''}" onclick="setNotesFilter('storia')">Storia Contemporanea</button>
+          <button class="tab-btn ${filter === 'moda' ? 'active' : ''}" onclick="setNotesFilter('moda')">Storia della Moda</button>
+          <button class="tab-btn ${filter === 'arte' ? 'active' : ''}" onclick="setNotesFilter('arte')">Storia dell'Arte</button>
+        </div>
+
+        <div class="notes-layout">
+          <div class="chapter-list">
+            ${filteredChapters.map(c => {
+              const done = !!state.studiedChapters[c.id];
+              return `
+                <button class="chapter-item ${c.id === active.id ? 'active' : ''}" onclick="selectChapter('${c.id}')">
+                  <div class="chapter-item-top">
+                    ${subjectPill(c.subject)}
+                    <span>${done ? "✅ Studiato" : c.era}</span>
+                  </div>
+                  <div class="chapter-item-title">${c.title}</div>
+                </button>
+              `;
+            }).join("")}
+          </div>
+
+          <article class="note-reader">
+            <div class="note-reader-header">
+              <div>
+                <div style="display:flex;gap:8px;align-items:center;">
+                  ${subjectPill(active.subject)}
+                  <span style="font-size:13px;color:var(--text-muted);font-weight:600;">${active.era}</span>
+                </div>
+                <h3>${active.title}</h3>
+              </div>
+              <button class="btn ${isStudied ? 'btn-success' : ''}" onclick="toggleStudied('${active.id}')">
+                ${isStudied ? "✅ Studiato" : "Segna come studiato"}
+              </button>
+            </div>
+
+            ${active.sections.map(sec => `
+              <section class="note-section">
+                <h4>${sec.heading}</h4>
+                ${(sec.paragraphs || []).map(p => `<p>${p}</p>`).join("")}
+                ${sec.bullets ? `<ul>${sec.bullets.map(b => `<li>${b}</li>`).join("")}</ul>` : ""}
+              </section>
+            `).join("")}
+
+            <div class="callout">
+              <div class="callout-title">📌 Da ricordare all'esame</div>
+              <ul style="padding-left:18px;margin:0;">
+                ${active.remember.map(r => `<li style="margin-bottom:4px;font-size:14px;">${r}</li>`).join("")}
+              </ul>
+            </div>
+
+            ${active.links && active.links.length ? `
+              <div class="links-box">
+                <div style="font-size:12.5px;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px;">
+                  🔗 Collegamenti interdisciplinari
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                  ${active.links.map(l => `
+                    <button class="btn btn-sm" onclick="openChapter('${l.id}')">${l.label} →</button>
+                  `).join("")}
+                </div>
+              </div>
+            ` : ""}
+
+            <div class="personal-notes">
+              <label style="font-size:13px;font-weight:700;color:var(--text-muted);">
+                ✏️ I tuoi appunti personali su questo capitolo (salvati in automatico):
+              </label>
+              <textarea placeholder="Scrivi qui parole chiave, domande del prof o schemi personali..." oninput="savePersonalNote('${active.id}', this.value)">${escapeHtml(userNote)}</textarea>
+            </div>
+          </article>
+        </div>
+      `;
+    }
+
+    window.setNotesFilter = function(f) {
+      state.subjectFilter = f;
+      saveState();
+      render();
+    };
+    window.selectChapter = function(id) {
+      state.activeChapterId = id;
+      saveState();
+      render();
+    };
+    window.toggleStudied = function(id) {
+      state.studiedChapters[id] = !state.studiedChapters[id];
+      saveState();
+      render();
+    };
+    window.savePersonalNote = function(id, text) {
+      state.personalNotes[id] = text;
+      saveState();
+    };
+
+    // =========================================================================
+    // VISTA 3: FLASHCARD
+    // =========================================================================
+    function getFilteredFlashcards() {
+      const ordered = state.flashcardOrder
+        .map(id => FLASHCARDS.find(f => f.id === id))
+        .filter(Boolean);
+
+      return ordered.filter(f => {
+        if (state.subjectFilter !== "all" && f.subject !== state.subjectFilter) return false;
+        const st = state.flashcardStatus[f.id] || "new";
+        if (state.flashcardFilter === "review") return st === "review";
+        if (state.flashcardFilter === "known") return st === "known";
+        return true;
+      });
+    }
+
+    function renderFlashcards() {
+      const deck = getFilteredFlashcards();
+      if (state.flashcardIndex >= deck.length) state.flashcardIndex = 0;
+      const card = deck[state.flashcardIndex];
+
+      const knownCount = FLASHCARDS.filter(f => state.flashcardStatus[f.id] === "known").length;
+      const reviewCount = FLASHCARDS.filter(f => state.flashcardStatus[f.id] === "review").length;
+
+      return `
+        <div class="page-header">
+          <h2>Flashcard & Ripasso Attivo</h2>
+          <p>Clicca sulla carta (o premi Spazio) per girarla. Usa ← / → per cambiare carta.</p>
+        </div>
+
+        <div class="filter-bar">
+          <button class="tab-btn ${state.subjectFilter === 'all' ? 'active' : ''}" onclick="setCardSubject('all')">Tutte (${FLASHCARDS.length})</button>
+          <button class="tab-btn ${state.subjectFilter === 'storia' ? 'active' : ''}" onclick="setCardSubject('storia')">Storia</button>
+          <button class="tab-btn ${state.subjectFilter === 'moda' ? 'active' : ''}" onclick="setCardSubject('moda')">Moda</button>
+          <button class="tab-btn ${state.subjectFilter === 'arte' ? 'active' : ''}" onclick="setCardSubject('arte')">Arte</button>
+          <span style="margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-sm ${state.flashcardFilter === 'all' ? 'btn-primary' : ''}" onclick="setCardStatusFilter('all')">Tutte</button>
+            <button class="btn btn-sm ${state.flashcardFilter === 'review' ? 'btn-primary' : ''}" onclick="setCardStatusFilter('review')">Da ripassare (${reviewCount})</button>
+            <button class="btn btn-sm ${state.flashcardFilter === 'known' ? 'btn-primary' : ''}" onclick="setCardStatusFilter('known')">Imparate (${knownCount})</button>
+            <button class="btn btn-sm" onclick="shuffleFlashcards()">🔀 Mescola</button>
+          </span>
+        </div>
+
+        ${!deck.length ? `
+          <div class="card" style="text-align:center;padding:40px;">
+            <p style="font-size:16px;margin-bottom:12px;">Nessuna flashcard in questo filtro.</p>
+            <button class="btn btn-primary" onclick="setCardStatusFilter('all')">Mostra tutte le flashcard</button>
+          </div>
+        ` : `
+          <div class="flashcard-stage">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:13.5px;color:var(--text-muted);">
+              <span>Carta <strong>${state.flashcardIndex + 1}</strong> di <strong>${deck.length}</strong></span>
+              <span>${state.flashcardStatus[card.id] === 'known' ? '✅ Già imparata' : state.flashcardStatus[card.id] === 'review' ? '🔁 Segnata da ripassare' : '🆕 Nuova'}</span>
+            </div>
+
+            <div class="flashcard-perspective">
+              <div class="flashcard-inner ${isCardFlipped ? 'flipped' : ''}" id="flashcard-el" onclick="flipCard()">
+                <div class="flashcard-face">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    ${subjectPill(card.subject)}
+                    <span style="font-size:12px;color:var(--text-light);">DOMANDA · clicca per girare</span>
+                  </div>
+                  <div class="flashcard-q">${card.q}</div>
+                  <div style="text-align:center;font-size:12px;color:var(--text-light);">Spazio per girare</div>
+                </div>
+
+                <div class="flashcard-face flashcard-back">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    ${subjectPill(card.subject)}
+                    <span style="font-size:12px;color:var(--accent);font-weight:700;">RISPOSTA</span>
+                  </div>
+                  <div class="flashcard-a">${card.a}</div>
+                  <div style="text-align:center;font-size:12px;color:var(--text-light);">Valuta quanto la sapevi qui sotto</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flashcard-controls">
+              <button class="btn" onclick="prevCard()">← Precedente</button>
+              <div style="display:flex;gap:8px;">
+                <button class="btn btn-warning" onclick="markCard('${card.id}', 'review')">🔁 Da ripassare (1)</button>
+                <button class="btn btn-success" onclick="markCard('${card.id}', 'known')">✅ La so (2)</button>
+              </div>
+              <button class="btn" onclick="nextCard()">Successiva →</button>
+            </div>
+          </div>
+        `}
+      `;
+    }
+
+    window.setCardSubject = function(s) {
+      state.subjectFilter = s;
+      state.flashcardIndex = 0;
+      isCardFlipped = false;
+      saveState();
+      render();
+    };
+    window.setCardStatusFilter = function(f) {
+      state.flashcardFilter = f;
+      state.flashcardIndex = 0;
+      isCardFlipped = false;
+      saveState();
+      render();
+    };
+    window.shuffleFlashcards = function() {
+      const arr = [...state.flashcardOrder];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      state.flashcardOrder = arr;
+      state.flashcardIndex = 0;
+      isCardFlipped = false;
+      saveState();
+      render();
+    };
+    window.flipCard = function() {
+      isCardFlipped = !isCardFlipped;
+      const el = document.getElementById("flashcard-el");
+      if (el) el.classList.toggle("flipped", isCardFlipped);
+    };
+    window.nextCard = function() {
+      const deck = getFilteredFlashcards();
+      if (!deck.length) return;
+      state.flashcardIndex = (state.flashcardIndex + 1) % deck.length;
+      isCardFlipped = false;
+      saveState();
+      render();
+    };
+    window.prevCard = function() {
+      const deck = getFilteredFlashcards();
+      if (!deck.length) return;
+      state.flashcardIndex = (state.flashcardIndex - 1 + deck.length) % deck.length;
+      isCardFlipped = false;
+      saveState();
+      render();
+    };
+    window.markCard = function(id, status) {
+      state.flashcardStatus[id] = status;
+      saveState();
+      window.nextCard();
+    };
+
+    // Keyboard shortcuts for flashcards
+    document.addEventListener("keydown", (e) => {
+      if (state.view !== "flashcards") return;
+      if (document.activeElement && ["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+      if (e.code === "Space") { e.preventDefault(); window.flipCard(); }
+      else if (e.code === "ArrowRight") window.nextCard();
+      else if (e.code === "ArrowLeft") window.prevCard();
+      else if (e.key === "1" || e.key === "2") {
+        const deck = getFilteredFlashcards();
+        const card = deck[state.flashcardIndex];
+        if (card) window.markCard(card.id, e.key === "1" ? "review" : "known");
+      }
+    });
+
+    // =========================================================================
+    // VISTA 4: QUIZ & SIMULAZIONI
+    // =========================================================================
+    window.initQuiz = function(subject = "all", count = 10) {
+      const pool = subject === "all"
+        ? [...QUIZ_QUESTIONS]
+        : QUIZ_QUESTIONS.filter(q => q.subject === subject);
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      quizSession = {
+        subject,
+        questions: pool.slice(0, Math.min(count, pool.length)),
+        currentIndex: 0,
+        selected: null,
+        score: 0,
+        finished: false,
+        wrongList: []
+      };
+      render();
+    };
+
+    function renderQuiz() {
+      if (!quizSession) {
+        return `
+          <div class="page-header">
+            <h2>Quiz & Simulazioni d'Esame</h2>
+            <p>Metti alla prova la tua preparazione con domande a risposta multipla e spiegazioni immediate.</p>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <span class="pill pill-all" style="margin-bottom:8px;">Esame Completo</span>
+              <h3 style="font-family:var(--font-serif);font-size:20px;margin-bottom:6px;">Simulazione Mista (15 domande)</h3>
+              <p style="font-size:14px;color:var(--text-muted);margin-bottom:14px;">Domande casuali da Storia Contemporanea, Moda e Arte.</p>
+              <button class="btn btn-primary" onclick="initQuiz('all', 15)">Inizia Simulazione</button>
+            </div>
+            <div class="card">
+              <span class="pill pill-storia" style="margin-bottom:8px;">Storia</span>
+              <h3 style="font-family:var(--font-serif);font-size:20px;margin-bottom:6px;">Quiz Storia Contemporanea</h3>
+              <p style="font-size:14px;color:var(--text-muted);margin-bottom:14px;">Verifica date, trattati e svolte dal 1815 al XXI secolo.</p>
+              <button class="btn" onclick="initQuiz('storia', 8)">Avvia Quiz Storia</button>
+            </div>
+            <div class="card">
+              <span class="pill pill-moda" style="margin-bottom:8px;">Moda</span>
+              <h3 style="font-family:var(--font-serif);font-size:20px;margin-bottom:6px;">Quiz Storia della Moda</h3>
+              <p style="font-size:14px;color:var(--text-muted);margin-bottom:14px;">Stilisti, collezioni iconiche, tessuti e movimenti.</p>
+              <button class="btn" onclick="initQuiz('moda', 8)">Avvia Quiz Moda</button>
+            </div>
+            <div class="card">
+              <span class="pill pill-arte" style="margin-bottom:8px;">Arte</span>
+              <h3 style="font-family:var(--font-serif);font-size:20px;margin-bottom:6px;">Quiz Storia dell'Arte</h3>
+              <p style="font-size:14px;color:var(--text-muted);margin-bottom:14px;">Avanguardie, opere chiave e correnti dal Realismo a oggi.</p>
+              <button class="btn" onclick="initQuiz('arte', 8)">Avvia Quiz Arte</button>
+            </div>
+          </div>
+        `;
+      }
+
+      if (quizSession.finished) {
+        const pct = Math.round((quizSession.score / quizSession.questions.length) * 100);
+        return `
+          <div class="quiz-box card" style="text-align:center;padding:32px;">
+            <h2 style="font-family:var(--font-serif);font-size:28px;margin-bottom:8px;">Risultato: ${quizSession.score} / ${quizSession.questions.length} (${pct}%)</h2>
+            <p style="color:var(--text-muted);margin-bottom:20px;">
+              ${pct >= 80 ? "Ottimo lavoro! Sei prontissimo." : pct >= 60 ? "Buona base, ripassa gli errori qui sotto." : "Serve ancora un po' di ripasso sugli appunti e sulle flashcard!"}
+            </p>
+            <div style="display:flex;gap:10px;justify-content:center;margin-bottom:24px;">
+              <button class="btn btn-primary" onclick="initQuiz('${quizSession.subject}', ${quizSession.questions.length})">Ripeti Quiz</button>
+              <button class="btn" onclick="quizSession=null;render();">Torna alla scelta Quiz</button>
+            </div>
+
+            ${quizSession.wrongList.length ? `
+              <div style="text-align:left;border-top:1px solid var(--border);padding-top:18px;">
+                <h4 style="margin-bottom:12px;">Errori da rivedere (${quizSession.wrongList.length}):</h4>
+                ${quizSession.wrongList.map(w => `
+                  <div style="background:var(--surface-alt);padding:12px;border-radius:var(--radius-sm);margin-bottom:10px;">
+                    <div style="margin-bottom:4px;">${subjectPill(w.subject)}</div>
+                    <p style="font-weight:600;font-size:14.5px;margin-bottom:4px;">${w.q}</p>
+                    <p style="font-size:13.5px;color:var(--success);"><strong>Risposta corretta:</strong> ${w.options[w.correct]}</p>
+                    <p style="font-size:13px;color:var(--text-muted);margin-top:3px;">${w.explanation}</p>
+                  </div>
+                `).join("")}
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }
+
+      const qObj = quizSession.questions[quizSession.currentIndex];
+      const answered = quizSession.selected !== null;
+
+      return `
+        <div class="quiz-box card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              ${subjectPill(qObj.subject)}
+              <span style="font-size:13.5px;color:var(--text-muted);">Domanda ${quizSession.currentIndex + 1} di ${quizSession.questions.length}</span>
+            </div>
+            <button class="btn btn-sm" onclick="quizSession=null;render();">Esci</button>
+          </div>
+
+          <h3 style="font-family:var(--font-serif);font-size:21px;margin-bottom:18px;">${qObj.q}</h3>
+
+          <div>
+            ${qObj.options.map((opt, idx) => {
+              let cls = "quiz-option";
+              if (answered) {
+                if (idx === qObj.correct) cls += " correct";
+                else if (idx === quizSession.selected) cls += " wrong";
+              }
+              return `<button class="${cls}" ${answered ? "disabled" : ""} onclick="answerQuiz(${idx})">${opt}</button>`;
+            }).join("")}
+          </div>
+
+          ${answered ? `
+            <div class="callout" style="margin-top:14px;">
+              <div class="callout-title">${quizSession.selected === qObj.correct ? "✅ Esatto!" : "❌ Risposta errata"}</div>
+              <p style="font-size:14px;">${qObj.explanation}</p>
+            </div>
+            <div style="text-align:right;margin-top:12px;">
+              <button class="btn btn-primary" onclick="nextQuizQuestion()">
+                ${quizSession.currentIndex + 1 < quizSession.questions.length ? "Prossima domanda →" : "Vedi risultato"}
+              </button>
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    window.answerQuiz = function(idx) {
+      if (!quizSession || quizSession.selected !== null) return;
+      const qObj = quizSession.questions[quizSession.currentIndex];
+      quizSession.selected = idx;
+      state.quizStats.totalAnswered += 1;
+      if (idx === qObj.correct) {
+        quizSession.score += 1;
+        state.quizStats.totalCorrect += 1;
+      } else {
+        quizSession.wrongList.push(qObj);
+      }
+      saveState();
+      render();
+    };
+
+    window.nextQuizQuestion = function() {
+      if (quizSession.currentIndex + 1 < quizSession.questions.length) {
+        quizSession.currentIndex += 1;
+        quizSession.selected = null;
+      } else {
+        quizSession.finished = true;
+      }
+      render();
+    };
+
+    // =========================================================================
+    // VISTA 5: LINEA DEL TEMPO COMPARATA
+    // =========================================================================
+    function renderTimeline() {
+      const f = state.subjectFilter;
+      const items = f === "all" ? TIMELINE_EVENTS : TIMELINE_EVENTS.filter(e => e.subject === f);
+
+      return `
+        <div class="page-header">
+          <h2>Linea del Tempo Comparata</h2>
+          <p>Visualizza come gli eventi storici hanno influenzato contemporaneamente moda e arte dal 1815 a oggi.</p>
+        </div>
+
+        <div class="filter-bar">
+          <button class="tab-btn ${f === 'all' ? 'active' : ''}" onclick="setTimelineFilter('all')">Tutte insieme</button>
+          <button class="tab-btn ${f === 'storia' ? 'active' : ''}" onclick="setTimelineFilter('storia')">Solo Storia</button>
+          <button class="tab-btn ${f === 'moda' ? 'active' : ''}" onclick="setTimelineFilter('moda')">Solo Moda</button>
+          <button class="tab-btn ${f === 'arte' ? 'active' : ''}" onclick="setTimelineFilter('arte')">Solo Arte</button>
+        </div>
+
+        <div class="timeline-list">
+          ${items.map(ev => `
+            <div class="timeline-item">
+              <div class="timeline-dot" style="background:${SUBJECTS[ev.subject].color};"></div>
+              <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:4px;">
+                <span class="timeline-year" style="color:${SUBJECTS[ev.subject].color};">${ev.year}</span>
+                ${subjectPill(ev.subject)}
+                <strong style="font-size:15.5px;">${ev.title}</strong>
+              </div>
+              <p style="font-size:14px;color:var(--text-muted);">${ev.desc}</p>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    window.setTimelineFilter = function(f) {
+      state.subjectFilter = f;
+      saveState();
+      render();
+    };
+
+    // =========================================================================
+    // VISTA 6: GLOSSARIO
+    // =========================================================================
+    function renderGlossary() {
+      const f = state.subjectFilter;
+      const items = (f === "all" ? GLOSSARY : GLOSSARY.filter(g => g.subject === f))
+        .slice()
+        .sort((a, b) => a.term.localeCompare(b.term));
+
+      return `
+        <div class="page-header">
+          <h2>Glossario Essenziale</h2>
+          <p>Termini tecnici, movimenti e parole chiave da usare con sicurezza all'orale.</p>
+        </div>
+
+        <div class="filter-bar">
+          <button class="tab-btn ${f === 'all' ? 'active' : ''}" onclick="setGlossaryFilter('all')">Tutti</button>
+          <button class="tab-btn ${f === 'storia' ? 'active' : ''}" onclick="setGlossaryFilter('storia')">Storia</button>
+          <button class="tab-btn ${f === 'moda' ? 'active' : ''}" onclick="setGlossaryFilter('moda')">Moda</button>
+          <button class="tab-btn ${f === 'arte' ? 'active' : ''}" onclick="setGlossaryFilter('arte')">Arte</button>
+        </div>
+
+        <div class="glossary-grid">
+          ${items.map(g => `
+            <div class="glossary-card">
+              ${subjectPill(g.subject)}
+              <h4>${g.term}</h4>
+              <p>${g.def}</p>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    window.setGlossaryFilter = function(f) {
+      state.subjectFilter = f;
+      saveState();
+      render();
+    };
+
+    // =========================================================================
+    // RENDER PRINCIPALE
+    // =========================================================================
+    function render() {
+      const container = document.getElementById("main-content");
+      if (state.searchQuery) {
+        container.innerHTML = renderSearchResults(state.searchQuery);
+        return;
+      }
+      switch (state.view) {
+        case "dashboard":  container.innerHTML = renderDashboard(); break;
+        case "notes":      container.innerHTML = renderNotes(); break;
+        case "flashcards": container.innerHTML = renderFlashcards(); break;
+        case "quiz":       container.innerHTML = renderQuiz(); break;
+        case "timeline":   container.innerHTML = renderTimeline(); break;
+        case "glossary":   container.innerHTML = renderGlossary(); break;
+        default:           container.innerHTML = renderDashboard();
+      }
+    }
+
+    // =========================================================================
+    // TIMER POMODORO
+    // =========================================================================
+    let pomoSeconds = 25 * 60;
+    let pomoMode = "study"; // "study" | "break"
+    let pomoTimer = null;
+
+    function updatePomoUI() {
+      const m = String(Math.floor(pomoSeconds / 60)).padStart(2, "0");
+      const s = String(pomoSeconds % 60).padStart(2, "0");
+      document.getElementById("pomo-display").textContent = `${m}:${s}`;
+      document.getElementById("pomo-mode").textContent = pomoMode === "study" ? "Studio" : "Pausa";
+      document.getElementById("pomo-toggle").textContent = pomoTimer ? "Pausa" : "Avvia";
+    }
+
+    document.getElementById("pomo-toggle").addEventListener("click", () => {
+      if (pomoTimer) {
+        clearInterval(pomoTimer);
+        pomoTimer = null;
+      } else {
+        pomoTimer = setInterval(() => {
+          if (pomoSeconds > 0) {
+            pomoSeconds--;
+          } else {
+            clearInterval(pomoTimer);
+            pomoTimer = null;
+            pomoMode = pomoMode === "study" ? "break" : "study";
+            pomoSeconds = (pomoMode === "study" ? 25 : 5) * 60;
+            alert(pomoMode === "break" ? "Tempo di studio terminato! Fai 5 minuti di pausa." : "Pausa finita! Si torna a studiare.");
+          }
+          updatePomoUI();
+        }, 1000);
+      }
+      updatePomoUI();
+    });
+
+    document.getElementById("pomo-reset").addEventListener("click", () => {
+      clearInterval(pomoTimer);
+      pomoTimer = null;
+      pomoSeconds = (pomoMode === "study" ? 25 : 5) * 60;
+      updatePomoUI();
+    });
+
+    document.getElementById("pomo-switch").addEventListener("click", () => {
+      clearInterval(pomoTimer);
+      pomoTimer = null;
+      pomoMode = pomoMode === "study" ? "break" : "study";
+      pomoSeconds = (pomoMode === "study" ? 25 : 5) * 60;
+      updatePomoUI();
+    });
+
+    // =========================================================================
+    // BACKUP / EXPORT / IMPORT / RESET
+    // =========================================================================
+    const modal = document.getElementById("backup-modal");
+    document.getElementById("open-backup-modal").addEventListener("click", () => modal.classList.add("open"));
+    document.getElementById("close-backup-modal").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+
+    document.getElementById("export-btn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "progressi_studio_gennaio.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("import-input").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(reader.result);
+          state = { ...structuredClone(defaultState), ...imported };
+          saveState();
+          modal.classList.remove("open");
+          updateNavButtons();
+          render();
+          alert("Progressi importati con successo!");
+        } catch {
+          alert("File non valido.");
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById("reset-btn").addEventListener("click", () => {
+      if (confirm("Vuoi davvero azzerare tutti i progressi e le note personali?")) {
+        state = structuredClone(defaultState);
+        saveState();
+        modal.classList.remove("open");
+        updateNavButtons();
+        render();
+      }
+    });
+
+    // Avvio
+    updateNavButtons();
+    updatePomoUI();
+    render();
+  </script>
+</body>
+</html>
